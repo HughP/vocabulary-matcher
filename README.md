@@ -93,17 +93,19 @@ The page finds out a file's format from what is in it. A short guide to which fi
 
 ### Files You Can Open and Save
 
+The names link to each format's own page.
+
 | Format | Opens | Saves | What it is for |
 |---|---|---|---|
-| **FLEx project** | `.fwbackup`, `.fwdata` | `.fwbackup` | A dictionary from FieldWorks Language Explorer |
-| **Table** | `.csv`, `.tsv` | `.csv` | A list or matches made in a spreadsheet |
-| **SKOS** | `.ttl`, `.nt`, `.rdf`, `.xml`, `.jsonld` | `.ttl`, `.rdf`, `.jsonld` | Thesauri and other vocabularies, and matches |
-| **OWL** | `.ttl`, `.nt`, `.owl`, `.rdf`, `.jsonld` | `.ttl`, `.owl` | Ontologies, and matches |
-| **MADS/RDF** | `.ttl`, `.nt`, `.rdf`, `.xml`, `.jsonld` | `.rdf` | Library authority records as linked data |
-| **MARC 21 authorities** | `.mrc`, `.xml` | `.xml` | Library authority records, not records for books |
-| **ISO 25964-1** | `.xml` | `.xml` | Thesauri |
-| **SSSOM** | `.sssom.tsv`, `.tsv` | `.sssom.tsv` | Matches |
-| **Alignment format** | `.rdf`, `.xml` | `.rdf` | Matches |
+| **[FLEx project](https://software.sil.org/fieldworks/)** | `.fwbackup`, `.fwdata` | `.fwbackup` | A dictionary from FieldWorks Language Explorer |
+| **Table** | `.csv`, `.tsv` | `.csv` | A list or matches made in a spreadsheet, as [CSV](https://www.rfc-editor.org/info/rfc4180/) or with tabs |
+| **[SKOS](https://www.w3.org/TR/skos-reference/)** | `.ttl`, `.nt`, `.rdf`, `.xml`, `.jsonld` | `.ttl`, `.rdf`, `.jsonld` | Thesauri and other vocabularies, and matches |
+| **[OWL](https://www.w3.org/TR/owl2-overview/)** | `.ttl`, `.nt`, `.owl`, `.rdf`, `.jsonld` | `.ttl`, `.owl` | Ontologies, and matches |
+| **[MADS/RDF](https://www.loc.gov/standards/mads/rdf/)** | `.ttl`, `.nt`, `.rdf`, `.xml`, `.jsonld` | `.rdf` | Library authority records as linked data |
+| **[MARC 21 authorities](https://www.loc.gov/marc/authority/)** | `.mrc`, `.xml` | `.xml` | Library authority records, not records for books |
+| **[ISO 25964-1](https://www.niso.org/schemas/iso25964)** | `.xml` | `.xml` | Thesauri |
+| **[SSSOM](https://mapping-commons.github.io/sssom/)** | `.sssom.tsv`, `.tsv` | `.sssom.tsv` | Matches |
+| **[Alignment format](https://moex.gitlabpages.inria.fr/alignapi/format.html)** | `.rdf`, `.xml` | `.rdf` | Matches |
 | **Whole project** | `.json` | `.json` | All your work here, to open again later |
 
 **Not supported:** Excel files (`.xlsx`), which must be saved as CSV first; Word and PDF files; EDOAL expressions; SSSOM's RDF and JSON forms; and saving binary MARC.

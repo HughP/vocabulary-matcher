@@ -16,7 +16,7 @@ test("an Excel file is refused with advice to save it as CSV", () => {
   assert.throws(() => F.read("a.xlsx", new Uint8Array([0x50, 0x4b, 3, 4])), /CSV/);
 });
 test("the README names the file endings that are saved, and every ending it names for RDF is read", () => {
-  const rows = fs.readFileSync(path.join(__dirname, "../README.md"), "utf8").split("### Files You Can Open and Save")[1].split("###")[0].split("\n").filter((l) => l.startsWith("| **")).map((l) => l.split("|").map((c) => c.trim()));
+  const rows = fs.readFileSync(path.join(__dirname, "../README.md"), "utf8").split("### Files You Can Open and Save")[1].split("###")[0].split("\n").filter((l) => l.startsWith("| **")).map((l) => { assert.ok(/^\| \*\*(\[|Whole project)|\[CSV\]\(/.test(l), "no link: " + l); return l.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"); }).map((l) => l.split("|").map((c) => c.trim()));
   const ends = (c) => [...c.matchAll(/`\.([\w.]+)`/g)].map((m) => m[1]).sort(), row = (n) => rows.find((r) => r[1].startsWith("**" + n)), all = [...F.WORDS, ...F.MATCHES];
   for (const [name, key] of [["Table", "csv"], ["SKOS", "skos-"], ["OWL", "owl-"], ["MADS", "mads"], ["MARC", "marc"], ["ISO", "iso"], ["SSSOM", "sssom"], ["Alignment", "align"]])
     assert.deepEqual(ends(row(name)[3]), [...new Set(all.filter((f) => f.key.startsWith(key)).map((f) => f.ext))].sort(), name);
