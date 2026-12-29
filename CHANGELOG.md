@@ -1,5 +1,9 @@
 # Changes
 
+## 1.18.2 (2026-12-28)
+
+- The footer and README link to the project on GitHub, which now has a form for reporting problems.
+
 ## 1.18.1 (2026-12-28)
 
 - The start page has one **Open files** button instead of two. The one at the top appears once lists are open.

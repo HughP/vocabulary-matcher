@@ -41,6 +41,7 @@ test("the footer names the version, its date, and the license, and no mark is le
   const fs = require("node:fs"), path = require("node:path"), at = (...p) => path.join(__dirname, "..", ...p);
   const page = fs.readFileSync(at("dist", "vocabulary-matcher.html"), "utf8"), { version } = JSON.parse(fs.readFileSync(at("package.json"), "utf8"));
   const foot = /<footer id="colophon">[\s\S]*?<\/footer>/.exec(page)[0];
+  assert.ok(foot.includes('<a href="https://github.com/HughP/vocabulary-matcher" target="_blank" rel="noopener">GitHub</a>'));
   assert.match(foot, new RegExp(`${version}, [A-Z][a-z]+ \\d{1,2}, \\d{4}<`)); assert.match(foot, /MIT License/); assert.match(foot, /Hugh Paterson III/);
   assert.doesNotMatch(page, /__(VERSION|DATE|LICENSE|OFL|FONTS|DAY)__/);
 });
