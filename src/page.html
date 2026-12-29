@@ -693,8 +693,9 @@ function begin() {
   scored = scores = null; titles = Object.fromEntries(Object.entries(project.vocabularies).map(([v, x]) => [v, x.name]));
   data = Object.assign({ terms: Object.fromEntries(Object.entries(project.vocabularies).map(([v, x]) => [v, x.terms])), pairs: [], groups: [], looked: [] });
   const all = Object.keys(data.terms), ready = all.length > 1 || all.some(isFlex);
+  /* The start page has its own Open files button, so the one at the top waits until the lists are shown. */
   $("welcome").hidden = ready; document.querySelector("main").hidden = $("desk").hidden = !ready;
-  for (const id of ["pairings", "arrange", "show", "hide", "under", "cover", "key", "versions"]) $(id).hidden = !ready;
+  for (const id of ["open", "pairings", "arrange", "show", "hide", "under", "cover", "key", "versions"]) $(id).hidden = !ready;
   $("order").parentElement.hidden = !ready; $("save").disabled = !all.length;
   if (!ready) { by = null; $("views").hidden = true; return welcome(); }
   if (all.length === 1) V.l = V.r = all[0];
@@ -1117,7 +1118,7 @@ function settings() {
     el("h3", { textContent: _("Start over") }), el("button", { textContent: _("Clear everything"), onclick: () => { if (confirm(_("Clear every list, match, answer, and version from this browser? Files you saved are not touched."))) { for (const v of [...kept.keys()]) shelve(v, null); project = P.create(); V.l = V.r = ""; begin(); keep(); shut(); } } }),
     el("h3", { textContent: _`Vocabulary Matcher ${VERSION}` }), el("details", {}, el("summary", { textContent: _("MIT license") }), ...licenses()), closer());
 }
-$("open").onclick = () => $("welcome").hidden ? opening() : ask(); $("save").onclick = saving; $("setup").onclick = settings;
+$("open").onclick = opening; $("save").onclick = saving; $("setup").onclick = settings;
 $("files").onchange = (e) => { if (e.target.files.length) take([...e.target.files]); };
 for (const kind of ["dragover", "dragleave", "drop"]) addEventListener(kind, (e) => {
   e.preventDefault(); document.body.classList.toggle("over", kind === "dragover");
