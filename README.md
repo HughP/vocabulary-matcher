@@ -1,6 +1,6 @@
 # Vocabulary Matcher
 
-**Version 1.18.0.** MIT license, Copyright 2026 Hugh Paterson III.
+**Version 1.18.1.** MIT license, Copyright 2026 Hugh Paterson III.
 
 Vocabulary Matcher is a web page for working out which terms in one vocabulary mean the same as terms in another, and for linking the senses of a dictionary to each other. It shows two lists side by side, draws a line for each match, and lets you say which are right.
 

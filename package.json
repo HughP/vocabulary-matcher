@@ -1,6 +1,6 @@
 {
   "name": "vocabulary-matcher",
-  "version": "1.18.0",
+  "version": "1.18.1",
   "private": true,
   "description": "Match the terms of two vocabularies in a browser, and read and write SKOS, SSSOM, OWL, and other standard formats.",
   "author": "Hugh Paterson III",

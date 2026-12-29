@@ -14,4 +14,8 @@ test("the lists allow several terms, and say where each one is", () => {
 test("the heading is never removed, headers of tables have a scope, and letter keys can be turned off", () => {
   assert.doesNotMatch(page, /h1 \{ display:none/); assert.doesNotMatch(page, /el\("th", \{ (?!scope)/); assert.match(page, /if \(!letters \|\| /);
 });
+test("Open files is on the screen once: on the start page, or at the top when lists are shown", () => {
+  assert.match(page, /for \(const id of \["open", [^\]]*\]\) \$\(id\)\.hidden = !ready;/);
+  const start = page.slice(page.indexOf("function welcome()"), page.indexOf("/* ---- Saving files")); assert.equal(start.split('_("Open files")').length - 1, 1);
+});
 test("a window has at most one blue button of its own", () => assert.match(page, /className: text \? "main" : ""/));
