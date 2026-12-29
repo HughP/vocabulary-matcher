@@ -1,0 +1,2269 @@
+# The texts of Vocabulary Matcher. Copyright 2026 Hugh Paterson III. MIT License.
+# {1}, {2}, and {n} stand for names and numbers: keep them, in any order.
+# To add a language, copy this file to its code, such as fr.po, set Language and Plural-Forms, and fill in each msgstr.
+msgid ""
+msgstr ""
+"Project-Id-Version: Vocabulary Matcher\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/page.html
+msgid "Vocabulary Matcher"
+msgstr ""
+
+#: src/page.html
+msgid "Open files"
+msgstr ""
+
+#: src/page.html
+msgid "Save"
+msgstr ""
+
+#: src/page.html
+msgid "Lists and settings"
+msgstr ""
+
+#: src/page.html
+msgid "Save a named copy of your matches, or go back to one"
+msgstr ""
+
+#: src/page.html
+msgid "Versions"
+msgstr ""
+
+#: src/page.html
+msgid "It is on this computer only, and it can be erased. Select this to see what that means and how to keep a copy."
+msgstr ""
+
+#: src/page.html
+msgid "Matches"
+msgstr ""
+
+#: src/page.html
+msgid "Which terms to show"
+msgstr ""
+
+#: src/page.html
+msgid "Arrange"
+msgstr ""
+
+#: src/page.html
+msgid "Order"
+msgstr ""
+
+#: src/page.html
+msgid "A to Z"
+msgstr ""
+
+#: src/page.html
+msgid "Matches side by side"
+msgstr ""
+
+#: src/page.html
+msgid "By broader term"
+msgstr ""
+
+#: src/page.html
+msgid "Review"
+msgstr ""
+
+#: src/page.html
+msgid "Which proposal comes next when you press J"
+msgstr ""
+
+#: src/page.html
+msgid "In list order"
+msgstr ""
+
+#: src/page.html
+msgid "Highest score first"
+msgstr ""
+
+#: src/page.html
+msgid "Lowest score first"
+msgstr ""
+
+#: src/page.html
+msgid "Hide the pairs that are confirmed, matched, or grouped, on both sides"
+msgstr ""
+
+#: src/page.html
+msgid "Hide finished pairs"
+msgstr ""
+
+#: src/page.html
+msgid "Hide the terms that are under a broader term in the other list"
+msgstr ""
+
+#: src/page.html
+msgid "Hide narrower terms"
+msgstr ""
+
+#: src/page.html
+msgid "Hide the terms that have no match of their own but are already under one of your matches, because of where their own list puts them"
+msgstr ""
+
+#: src/page.html
+msgid "Hide terms under a match"
+msgstr ""
+
+#: src/page.html
+msgid "Whose view of the senses"
+msgstr ""
+
+#: src/page.html
+msgid "Left vocabulary"
+msgstr ""
+
+#: src/page.html
+msgid "Find on the left"
+msgstr ""
+
+#: src/page.html
+msgid "Swap sides"
+msgstr ""
+
+#: src/page.html
+msgid "Right vocabulary"
+msgstr ""
+
+#: src/page.html
+msgid "Find on the right"
+msgstr ""
+
+#: src/page.html
+msgid "Left terms"
+msgstr ""
+
+#: src/page.html
+msgid "Right terms"
+msgstr ""
+
+#: src/page.html
+msgid "Where the lists disagree"
+msgstr ""
+
+#: src/page.html
+msgid "The two selected terms"
+msgstr ""
+
+#: src/page.html
+msgid "Key"
+msgstr ""
+
+#: src/page.html
+msgid "Proposed, not reviewed"
+msgstr ""
+
+#: src/page.html
+msgid "User confirmed"
+msgstr ""
+
+#: src/page.html
+msgid "User matched"
+msgstr ""
+
+#: src/page.html
+msgid "Broader (◂ ▸ points to the broader term), or a group (or, and)"
+msgstr ""
+
+#: src/page.html
+msgid "Not the same"
+msgstr ""
+
+#: src/page.html
+msgid "Implied by a match, not saved"
+msgstr ""
+
+#: src/page.html
+msgid "Has a match, in its line's color"
+msgstr ""
+
+#: src/page.html
+msgid "No match"
+msgstr ""
+
+#: src/page.html
+msgid "The lists disagree"
+msgstr ""
+
+#: src/page.html
+msgid "Disagreement reviewed"
+msgstr ""
+
+#: src/page.html
+msgid "Selected"
+msgstr ""
+
+#: src/page.html
+msgid "© 2026 Hugh Paterson III"
+msgstr ""
+
+#: src/page.html
+msgid "MIT License"
+msgstr ""
+
+#: src/page.html
+msgid "Nothing is sent anywhere."
+msgstr ""
+
+#: src/page.html
+msgid "Letters such as Y, N, and J answer and move on"
+msgstr ""
+
+#: src/page.html
+msgid "All"
+msgstr ""
+
+#: src/page.html
+msgid "Proposed"
+msgstr ""
+
+#: src/page.html
+msgid "Groups, broader"
+msgstr ""
+
+#: src/page.html
+msgid "Unmatched"
+msgstr ""
+
+#: src/page.html
+msgid "Disagreements"
+msgstr ""
+
+#: src/page.html
+msgid "Disagreements reviewed"
+msgstr ""
+
+#: src/page.html
+msgid "the headwords' language"
+msgstr ""
+
+#: src/page.html
+msgid "Links as seen in"
+msgstr ""
+
+#: src/page.html
+msgid "Matches as seen in"
+msgstr ""
+
+#. {n} = a number
+#: src/page.html src/flex.js
+msgid "{n} link"
+msgid_plural "{n} links"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {n} = a number
+#: src/page.html src/formats.js
+msgid "{n} match"
+msgid_plural "{n} matches"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = wait
+#: src/page.html
+msgid ", {1} proposed"
+msgstr ""
+
+#. {1} = viewName(f, view); {2} = native
+#: src/page.html
+msgid "How the {1} glossed concepts are related may not be the same as how those concepts hold in {2}."
+msgstr ""
+
+#. {1} = native
+#: src/page.html
+msgid "How speakers of {1} group these meanings. Nothing is proposed here, because the glosses cannot show it."
+msgstr ""
+
+#. {1} = viewName(f, view); {2} = to; {3} = native
+#: src/page.html
+msgid "How the {1} glossed concepts are related via {2} may not be the same as how those concepts hold in {3}."
+msgstr ""
+
+#. {1} = native; {2} = to
+#: src/page.html
+msgid "Where speakers of {1} would put these meanings in {2}. Nothing is proposed here, because the glosses cannot show it."
+msgstr ""
+
+#: src/page.html
+msgid "left is broader"
+msgstr ""
+
+#: src/page.html
+msgid "right is broader"
+msgstr ""
+
+#: src/page.html
+msgid "no answer yet"
+msgstr ""
+
+#: src/page.html
+msgid "not linked"
+msgstr ""
+
+#: src/page.html
+msgid "not the same"
+msgstr ""
+
+#: src/page.html
+msgid "same concept"
+msgstr ""
+
+#: src/page.html
+msgid "close match"
+msgstr ""
+
+#: src/page.html
+msgid ", only proposed"
+msgstr ""
+
+#. {1} = viewName(f, w)
+#: src/page.html
+msgid "Show the {1} links"
+msgstr ""
+
+#. {1} = viewName(f, w)
+#: src/page.html
+msgid "Show the {1} matches"
+msgstr ""
+
+#: src/page.html
+msgid "or"
+msgstr ""
+
+#: src/page.html
+msgid "and"
+msgstr ""
+
+#: src/page.html
+msgid "same name"
+msgstr ""
+
+#: src/page.html
+msgid "a shared name"
+msgstr ""
+
+#: src/page.html src/match-core.js
+msgid "a shared gloss"
+msgstr ""
+
+#: src/page.html
+msgid "the score"
+msgstr ""
+
+#: src/page.html
+msgid "matched by a person"
+msgstr ""
+
+#: src/page.html
+msgid "matched by a language model"
+msgstr ""
+
+#: src/page.html
+msgid "Animals and breeds"
+msgstr ""
+
+#: src/page.html
+msgid "Cars and models"
+msgstr ""
+
+#: src/page.html
+msgid "Musical instruments"
+msgstr ""
+
+#: src/page.html
+msgid "Table, CSV"
+msgstr ""
+
+#: src/page.html
+msgid "Table"
+msgstr ""
+
+#: src/page.html
+msgid "Table of matches"
+msgstr ""
+
+#: src/page.html
+msgid "Alignment"
+msgstr ""
+
+#: src/page.html
+msgid "Alignment format, RDF/XML"
+msgstr ""
+
+#: src/page.html
+msgid "MARC 21 authorities, MARCXML"
+msgstr ""
+
+#. {1} = m[1]
+#: src/page.html
+msgid "stated in {1}"
+msgstr ""
+
+#. {1} = nameOf(p.side, p[p.side]); {2} = nameOf(other(p.side), p.via[other(p.side)])
+#: src/page.html
+msgid "{1} is the same as {2}"
+msgstr ""
+
+#. {1} = nameOf(o, p[o]); {2} = because(p)
+#: src/page.html
+msgid "Implied: narrower than {1}, because {2}."
+msgstr ""
+
+#. {1} = many(down.length, "term"); {2} = listName(o)
+#: src/page.html
+msgid "Implied: broader than {1} in {2}"
+msgstr ""
+
+#. {n} = a number
+#: src/page.html
+msgid "{n} term"
+msgid_plural "{n} terms"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = because(p)
+#: src/page.html
+msgid "Because {1}"
+msgstr ""
+
+#. {1} = nameOf("l", pick.l)
+#: src/page.html
+msgid "⚐ Reviewed: the two lists place {1} differently"
+msgstr ""
+
+#. {1} = nameOf("l", pick.l)
+#: src/page.html
+msgid "⚑ The two lists place {1} differently"
+msgstr ""
+
+#. {1} = d.length
+#: src/page.html
+msgid " ({1} ways)"
+msgstr ""
+
+#: src/page.html
+msgid "the other way around here"
+msgstr ""
+
+#. {1} = up.join(", ")
+#: src/page.html
+msgid "not under it here. It is under {1}"
+msgstr ""
+
+#: src/page.html
+msgid "not under it here. It has no broader term"
+msgstr ""
+
+#: src/page.html
+msgid "↑ under it here"
+msgstr ""
+
+#: src/page.html
+msgid "same"
+msgstr ""
+
+#. {1} = listName(x.only); {2} = nameOf(x.only, x[x.only]); {3} = nameOf(x.only, x.under[x.only])
+#: src/page.html
+msgid "{1} puts {2} under {3}."
+msgstr ""
+
+#. {1} = listName(o)
+#: src/page.html
+msgid "{1} has them the other way around."
+msgstr ""
+
+#. {1} = listName(o); {2} = nameOf(o, x[o]); {3} = nameOf(o, x.under[o])
+#: src/page.html
+msgid "{1} does not put {2} under {3}."
+msgstr ""
+
+#: src/page.html
+msgid "Check both matches. If each pair does mean the same, leave them: the lists are only arranged differently."
+msgstr ""
+
+#. {1} = nameOf("l", x.under.l); {2} = nameOf("r", x.under.r)
+#: src/page.html
+msgid "See {1} and {2}"
+msgstr ""
+
+#: src/page.html
+msgid "Not reviewed after all"
+msgstr ""
+
+#: src/page.html
+msgid "✓ Mark as reviewed"
+msgstr ""
+
+#: src/page.html
+msgid "Next disagreement"
+msgstr ""
+
+#: src/page.html
+msgid "On the left | on the right"
+msgstr ""
+
+#: src/page.html
+msgid "The two lists place this term differently"
+msgstr ""
+
+#: src/page.html
+msgid "The two lists place this term differently. You have reviewed it"
+msgstr ""
+
+#: src/page.html
+msgid "Nothing here with this filter."
+msgstr ""
+
+#. {1} = titles[V[s]]
+#: src/page.html
+msgid "Select a term in {1}."
+msgstr ""
+
+#. {1} = titles[V[s]]
+#: src/page.html
+msgid "No match selected. Click any term in {1}, or try one of these:"
+msgstr ""
+
+#: src/page.html
+msgid "No definition given."
+msgstr ""
+
+#. {1} = broader.join(", ")
+#: src/page.html
+msgid "under {1}"
+msgstr ""
+
+#. {1} = tongue(s, t.lang)
+#: src/page.html
+msgid "Headword in {1}"
+msgstr ""
+
+#. {1} = names.join("; ")
+#: src/page.html
+msgid "Also: {1}"
+msgstr ""
+
+#: src/page.html
+msgid "Its matches:"
+msgstr ""
+
+#. {1} = viewName(V.l, glossOf(V.l))
+#: src/page.html
+msgid "Senses with similar {1} glosses"
+msgstr ""
+
+#. {1} = viewName(owner(), glossOf(owner()))
+#: src/page.html
+msgid "Other likely matches, by {1} gloss"
+msgstr ""
+
+#: src/page.html
+msgid "Other likely matches"
+msgstr ""
+
+#. {1} = x.score; {2} = x.why.join("; ")
+#: src/page.html
+msgid "Score {1}: {2}"
+msgstr ""
+
+#: src/page.html
+msgid "No likely match found."
+msgstr ""
+
+#: src/page.html
+msgid "Next to review"
+msgstr ""
+
+#: src/page.html
+msgid "Nothing to review"
+msgstr ""
+
+#: src/page.html
+msgid "All reviewed"
+msgstr ""
+
+#: src/page.html
+msgid "The same sense is on both sides"
+msgstr ""
+
+#: src/page.html
+msgid "Not linked yet"
+msgstr ""
+
+#: src/page.html
+msgid "Not matched yet"
+msgstr ""
+
+#: src/page.html
+msgid "Select a term on each side"
+msgstr ""
+
+#. {1} = viewName(owner(), view)
+#: src/page.html
+msgid "in {1}"
+msgstr ""
+
+#: src/page.html
+msgid "Select another sense on the right to link them."
+msgstr ""
+
+#: src/page.html
+msgid "Exactly these together"
+msgstr ""
+
+#: src/page.html
+msgid "Both combined"
+msgstr ""
+
+#: src/page.html
+msgid "Broader and narrower"
+msgstr ""
+
+#: src/page.html
+msgid "Broader than each"
+msgstr ""
+
+#: src/page.html
+msgid "Narrower than each"
+msgstr ""
+
+#. {1} = name(...g.whole); {2} = parts.join(", ")
+#. {1} = name(...g.whole); {2} = parts[0]
+#: src/page.html
+msgid "{1} is broader than {2}"
+msgstr ""
+
+#. {1} = name(...g.whole); {2} = parts.join(", ")
+#: src/page.html
+msgid "{1} is narrower than {2}"
+msgstr ""
+
+#. {1} = g.kept.map((x) => name(g.parts[0][0], x)).join(", ")
+#: src/page.html
+msgid "Its match with {1} stays"
+msgstr ""
+
+#. {1} = told(g.how)
+#. {1} = told(p.how)
+#: src/page.html
+msgid "Found by: {1}"
+msgstr ""
+
+#. {1} = g.day
+#. {1} = p.day
+#: src/page.html
+msgid "Answered {1}"
+msgstr ""
+
+#: src/page.html
+msgid "Yes, this is right"
+msgstr ""
+
+#: src/page.html
+msgid "No"
+msgstr ""
+
+#: src/page.html
+msgid "Several on both sides"
+msgstr ""
+
+#: src/page.html
+msgid "A group needs just one term on one side. Shift-click a term to take it out."
+msgstr ""
+
+#: src/page.html
+msgid "One term for several"
+msgstr ""
+
+#: src/page.html
+msgid "All of these are already implied by a match, so they need no broader link."
+msgstr ""
+
+#. {n} = a number
+#: src/page.html
+msgid "{n} of these is already implied by a match, so it needs no broader link."
+msgid_plural "{n} of these are already implied by a match, so they need no broader link."
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = whole; {2} = called(under)
+#: src/page.html
+msgid "{1} covers {2}, and more"
+msgstr ""
+
+#. {1} = called(under); {2} = called(kept)
+#: src/page.html
+msgid "Broader than {1}. Its match with {2} stays"
+msgstr ""
+
+#: src/page.html
+msgid "It covers these and more"
+msgstr ""
+
+#. {1} = called(under); {2} = whole
+#: src/page.html
+msgid "{1}: each covers {2}, and more"
+msgstr ""
+
+#: src/page.html
+msgid "Each of these covers it and more"
+msgstr ""
+
+#. {1} = whole; {2} = parts.join(` ${_("or")} `)
+#: src/page.html
+msgid "{1} is {2}, and nothing else"
+msgstr ""
+
+#: src/page.html
+msgid "It covers these and nothing else"
+msgstr ""
+
+#. {1} = whole; {2} = parts.join(` ${_("and")} `)
+#: src/page.html
+msgid "{1} means {2} together"
+msgstr ""
+
+#: src/page.html
+msgid "It applies only when all do"
+msgstr ""
+
+#: src/page.html
+msgid "Synonyms"
+msgstr ""
+
+#: src/page.html
+msgid "Compare"
+msgstr ""
+
+#: src/page.html
+msgid "Same concept"
+msgstr ""
+
+#: src/page.html
+msgid "Close match"
+msgstr ""
+
+#: src/page.html
+msgid "Related"
+msgstr ""
+
+#. {1} = p.day; {2} = p.by
+#: src/page.html
+msgid "Answered {1} by {2}"
+msgstr ""
+
+#: src/page.html
+msgid "From 0 to 100: how strong the evidence is that these senses mean the same. It is not a probability."
+msgstr ""
+
+#: src/page.html
+msgid "From 0 to 100: how strong the evidence is that these are the same concept. It is not a probability."
+msgstr ""
+
+#. {1} = x.score
+#: src/page.html
+msgid "Score {1}"
+msgstr ""
+
+#. {1} = x.score; {2} = x.why.join("; ")
+#: src/page.html
+msgid "Why {1}: {2}"
+msgstr ""
+
+#. {1} = nameOf(hint.side, hint[hint.side]); {2} = nameOf(other(hint.side), hint.via[other(hint.side)])
+#: src/page.html
+msgid "Already implied: {1} is broader, because it is the same as {2}. There is no need to record it."
+msgstr ""
+
+#: src/page.html
+msgid "Match these"
+msgstr ""
+
+#: src/page.html
+msgid "Close"
+msgstr ""
+
+#: src/page.html
+msgid "Close enough to swap in some searches"
+msgstr ""
+
+#: src/page.html
+msgid "Connected, but not the same and not broader"
+msgstr ""
+
+#: src/page.html
+msgid "Left broader"
+msgstr ""
+
+#: src/page.html
+msgid "Right broader"
+msgstr ""
+
+#: src/page.html
+msgid "To choose several: Shift-click, or Shift and an arrow key, then Space"
+msgstr ""
+
+#. {1} = r.name
+#: src/page.html
+msgid "{1}: left, then right"
+msgstr ""
+
+#. {1} = r.name
+#: src/page.html
+msgid "{1}: right, then left"
+msgstr ""
+
+#. {1} = r.name
+#: src/page.html
+msgid "{1}: left points to right"
+msgstr ""
+
+#. {1} = r.name
+#: src/page.html
+msgid "{1}: right points to left"
+msgstr ""
+
+#. {1} = r.name; {2} = r.name; {3} = back
+#: src/page.html
+msgid "{1}: right is the {2}, left is the {3}"
+msgstr ""
+
+#. {1} = r.name; {2} = r.name; {3} = back
+#: src/page.html
+msgid "{1}: left is the {2}, right is the {3}"
+msgstr ""
+
+#: src/page.html
+msgid "Lexical relation"
+msgstr ""
+
+#: src/page.html
+msgid "Other relation…"
+msgstr ""
+
+#: src/page.html
+msgid "(entries)"
+msgstr ""
+
+#: src/page.html
+msgid "Define a new relation…"
+msgstr ""
+
+#: src/page.html
+msgid "Related in a way that no other relation covers"
+msgstr ""
+
+#: src/page.html
+msgid "Not linked"
+msgstr ""
+
+#. {1} = named(U.broader)
+#. {1} = named(U.same)
+#: src/page.html
+msgid "FLEx relation: {1}"
+msgstr ""
+
+#: src/page.html
+msgid "Such as: Male"
+msgstr ""
+
+#: src/page.html
+msgid "Such as: m"
+msgstr ""
+
+#: src/page.html
+msgid "Such as: Female"
+msgstr ""
+
+#: src/page.html
+msgid "Such as: f"
+msgstr ""
+
+#: src/page.html
+msgid "Set of senses, one name, as in Synonyms"
+msgstr ""
+
+#: src/page.html
+msgid "Pair of senses, one name, as in Antonym"
+msgstr ""
+
+#: src/page.html
+msgid "Pair of senses, two names"
+msgstr ""
+
+#: src/page.html
+msgid "Tree of senses, two names, as in Part and Whole"
+msgstr ""
+
+#: src/page.html
+msgid "Senses in order, one name, as in Calendar"
+msgstr ""
+
+#: src/page.html
+msgid "One way: the other sense does not point back"
+msgstr ""
+
+#: src/page.html
+msgid "Reverse name"
+msgstr ""
+
+#: src/page.html
+msgid "Its abbreviation"
+msgstr ""
+
+#: src/page.html
+msgid "Give both names."
+msgstr ""
+
+#: src/page.html
+msgid "Give a name."
+msgstr ""
+
+#: src/page.html
+msgid "The project already has a relation with that name."
+msgstr ""
+
+#: src/page.html
+msgid "Define a new relation"
+msgstr ""
+
+#: src/page.html
+msgid "It joins the choices here. When you save a FLEx backup with a link that uses it, it is added to the project's Lexical Relations list."
+msgstr ""
+
+#: src/page.html
+msgid "Kind"
+msgstr ""
+
+#: src/page.html
+msgid "Name"
+msgstr ""
+
+#: src/page.html
+msgid "Abbreviation"
+msgstr ""
+
+#: src/page.html
+msgid "FLEx calls the kind a “reference set type”."
+msgstr ""
+
+#: src/page.html
+msgid "Cancel"
+msgstr ""
+
+#: src/page.html
+msgid "Add the relation"
+msgstr ""
+
+#: src/page.html
+msgid "Undo"
+msgstr ""
+
+#: src/page.html
+msgid "Undo last"
+msgstr ""
+
+#: src/page.html
+msgid "Take back the answer for these terms"
+msgstr ""
+
+#: src/page.html
+msgid "Take back the last answer you gave, and go back to it"
+msgstr ""
+
+#. {1} = titles[V.l]
+#: src/page.html
+msgid "Left: {1}"
+msgstr ""
+
+#. {1} = titles[V.r]
+#: src/page.html
+msgid "Right: {1}"
+msgstr ""
+
+#: src/page.html
+msgid "English is the language the page is written in, so it needs no translation."
+msgstr ""
+
+#. {1} = I.inTongue(code); {2} = done.toLocaleString(I.locale()); {3} = po.entries.length.toLocaleString(I.locale())
+#: src/page.html
+msgid "Translation: {1}, {2} of {3} texts."
+msgstr ""
+
+#: src/page.html
+msgid "Turn off letter keys"
+msgstr ""
+
+#: src/page.html
+msgid "Turn on letter keys"
+msgstr ""
+
+#: src/page.html
+msgid "Saved only in this browser"
+msgstr ""
+
+#: src/page.html
+msgid "Your work is only saved in this browser."
+msgstr ""
+
+#: src/page.html
+msgid "Not saved in this browser. Use Save, Whole project."
+msgstr ""
+
+#: src/page.html
+msgid "Where your work is saved"
+msgstr ""
+
+#: src/page.html
+msgid "Your work is saved only in the browser you are using—on this computer—until you save a file."
+msgstr ""
+
+#: src/page.html
+msgid "That covers your lists, matches, answers, versions, and any FLEx backup you opened. You can close the page and carry on later. Nothing is sent anywhere."
+msgstr ""
+
+#: src/page.html
+msgid "This may be the only copy of your work, and a browser is not a permanent place for it:"
+msgstr ""
+
+#: src/page.html
+msgid "It can be erased."
+msgstr ""
+
+#: src/page.html
+msgid "Clearing the browser's site data deletes it, and Safari may delete it after about a week without a visit. Work done in a private window is lost when you close the window."
+msgstr ""
+
+#: src/page.html
+msgid "It doesn't follow you."
+msgstr ""
+
+#: src/page.html
+msgid "Work done in one browser does not appear in another, or on another computer."
+msgstr ""
+
+#: src/page.html
+msgid "It belongs to one web address."
+msgstr ""
+
+#: src/page.html
+msgid "A copy of this page at another address does not have it."
+msgstr ""
+
+#: src/page.html
+msgid "Your files aren't updated."
+msgstr ""
+
+#: src/page.html
+msgid "Your answers are not in your FLEx project, or in any other file, until you save one."
+msgstr ""
+
+#: src/page.html
+msgid "To keep your work safe,"
+msgstr ""
+
+#: src/page.html
+msgid "save the whole project often. Keep the source file in a secure, backed-up location. Open derivative files here to continue your work, or to transfer your work to another browser or computer. Keep the source FLEx backup file as well: work done in the browser is not saved to the original FLEx project, thus the work is not in the source file."
+msgstr ""
+
+#: src/page.html
+msgid "Save the whole project"
+msgstr ""
+
+#: src/page.html
+msgid "Saving…"
+msgstr ""
+
+#: src/page.html
+msgid "Changed in another tab. Reload this page to go on."
+msgstr ""
+
+#: src/page.html
+msgid "Your work is only saved in this browser, but not the FLEx backup: no room."
+msgstr ""
+
+#: src/page.html
+msgid "This browser is out of room. Use Save, Whole project."
+msgstr ""
+
+#: src/page.html
+msgid "Such as: Before the second review"
+msgstr ""
+
+#: src/page.html
+msgid "A name for this version"
+msgstr ""
+
+#: src/page.html
+msgid "Save a version"
+msgstr ""
+
+#: src/page.html
+msgid "Saved."
+msgstr ""
+
+#: src/page.html
+msgid "A version is a copy of all your matches and answers, but not of the lists of terms, as they are now. Going back to one saves what you have first, so that you can undo it."
+msgstr ""
+
+#. {1} = new Date(v.time).toLocaleString(I.locale(), { dateStyle: "medium", timeStyle: "short" }); {2} = many(v.answers, "answer"); {3} = v.proposals; {4} = v.differs ? _`${v.differs} different from now` : _("the same as now")
+#: src/page.html
+msgid "{1} · {2}, {3} not reviewed · {4}"
+msgstr ""
+
+#. {n} = a number
+#: src/page.html src/flex.js
+msgid "{n} answer"
+msgid_plural "{n} answers"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = v.differs
+#: src/page.html
+msgid "{1} different from now"
+msgstr ""
+
+#: src/page.html
+msgid "the same as now"
+msgstr ""
+
+#: src/page.html
+msgid "Go back to this"
+msgstr ""
+
+#: src/page.html
+msgid "Delete"
+msgstr ""
+
+#. {1} = v.name
+#: src/page.html
+msgid "Delete {1}"
+msgstr ""
+
+#. {1} = v.name
+#: src/page.html
+msgid "Delete the version “{1}”?"
+msgstr ""
+
+#: src/page.html
+msgid "Deleted."
+msgstr ""
+
+#: src/page.html
+msgid "None yet."
+msgstr ""
+
+#: src/page.html
+msgid "Versions are kept in this browser and in a whole-project file."
+msgstr ""
+
+#. {1} = v.name
+#: src/page.html
+msgid "You are back at “{1}”."
+msgstr ""
+
+#: src/page.html
+msgid "What you had is saved as the newest version."
+msgstr ""
+
+#. {1} = got.missing
+#: src/page.html
+msgid "{1} of its matches could not come back, because their terms are no longer here."
+msgstr ""
+
+#: src/page.html
+msgid "The Charis font"
+msgstr ""
+
+#: src/page.html
+msgid "Words from FLEx are shown in Charis 7.000 by SIL Global, which has its own license."
+msgstr ""
+
+#. {1} = name
+#: src/page.html
+msgid "{1}: all senses"
+msgstr ""
+
+#. {1} = name; {2} = count.toLocaleString(I.locale()); {3} = all.toLocaleString(I.locale())
+#. {1} = X.called(ws, flex.names, I.locale()); {2} = count.toLocaleString(I.locale()); {3} = all.toLocaleString(I.locale())
+#: src/page.html
+msgid "{1}: {2} of {3} senses"
+msgstr ""
+
+#: src/page.html
+msgid "Gloss languages"
+msgstr ""
+
+#: src/page.html
+msgid "Open the list"
+msgstr ""
+
+#: src/page.html
+msgid "(no gloss)"
+msgstr ""
+
+#: src/page.html
+msgid "Choose the languages"
+msgstr ""
+
+#. {1} = name; {2} = many(all, "sense")
+#: src/page.html
+msgid "{1} is a FLEx project with {2}. Each sense becomes a term, shown by its headword and gloss. Each gloss language you tick gets its own links."
+msgstr ""
+
+#. {n} = a number
+#: src/page.html src/flex.js
+msgid "{n} sense"
+msgid_plural "{n} senses"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/page.html
+msgid "Headword"
+msgstr ""
+
+#: src/page.html
+msgid "Call that language"
+msgstr ""
+
+#: src/page.html
+msgid "The first few will look like this:"
+msgstr ""
+
+#: src/page.html
+msgid "Reading…"
+msgstr ""
+
+#: src/page.html
+msgid "Not opened."
+msgstr ""
+
+#. {1} = spoken; {2} = [].concat(tongues[1]).map((ws) => X.called(ws, flex.names, I.locale())).join(", ")
+#: src/page.html
+msgid "Headwords in {1}, glosses in {2}."
+msgstr ""
+
+#. {1} = f.name
+#: src/page.html
+msgid "{1} is a whole project. Replace what is open now?"
+msgstr ""
+
+#. {1} = many(Object.keys(project.vocabularies).length, "list"); {2} = many(P.everyMatch(project, { proposals: true }).length, "match", "matches")
+#: src/page.html
+msgid "A project with {1} and {2}."
+msgstr ""
+
+#. {n} = a number
+#: src/page.html
+msgid "{n} list"
+msgid_plural "{n} lists"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = _(got.format)
+#: src/page.html
+msgid "Read as {1}."
+msgstr ""
+
+#. {1} = v.name; {2} = many(Object.keys(v.terms).length, "term")
+#: src/page.html
+msgid "List: {1}, {2}."
+msgstr ""
+
+#. {1} = many(n, "link")
+#: src/page.html
+msgid "{1} between senses already in the project."
+msgstr ""
+
+#. {1} = many(n.added, "match", "matches")
+#: src/page.html
+msgid "{1} added."
+msgstr ""
+
+#. {1} = many(settled, "match", "matches")
+#: src/page.html
+msgid "{1} from an earlier file found their terms."
+msgstr ""
+
+#. {1} = many(n.known, "match was", "matches were")
+#: src/page.html
+msgid "{1} already here."
+msgstr ""
+
+#. {n} = a number
+#: src/page.html
+msgid "{n} match was"
+msgid_plural "{n} matches were"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = many(n.waiting, "match", "matches")
+#: src/page.html
+msgid "{1} will wait until a list with their terms is opened."
+msgstr ""
+
+#. {1} = many(n.within, "match", "matches")
+#: src/page.html
+msgid "{1} skipped: both terms are in the same list."
+msgstr ""
+
+#. {1} = e.message
+#: src/page.html
+msgid "Not opened. {1}"
+msgstr ""
+
+#: src/page.html
+msgid "Opened a file"
+msgstr ""
+
+#: src/page.html
+msgid "Opened files"
+msgstr ""
+
+#: src/page.html
+msgid "Done"
+msgstr ""
+
+#. {1} = titles[V.l]; {2} = viewName(V.l, glossOf(V.l)); {3} = viewName(V.l, glossOf(V.l)); {4} = viewName(V.l, "")
+#: src/page.html
+msgid "Look for senses in {1} that share a gloss in {2}. They are proposed as synonyms in {3} only, because the glosses say nothing about how {4} groups them."
+msgstr ""
+
+#: src/page.html
+msgid "Find links between senses"
+msgstr ""
+
+#: src/page.html
+msgid "Propose senses that share a gloss"
+msgstr ""
+
+#. {1} = many(n, "new link")
+#. {1} = many(n, "new match", "new matches")
+#: src/page.html
+msgid "{1} proposed. Press J on the page to review them."
+msgstr ""
+
+#. {n} = a number
+#: src/page.html
+msgid "{n} new link"
+msgid_plural "{n} new links"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/page.html
+msgid "No new links found."
+msgstr ""
+
+#. {1} = titles[V.l]; {2} = titles[V.r]
+#: src/page.html
+msgid "Look for terms in {1} and {2} that share a name. They are only proposed, and you decide."
+msgstr ""
+
+#. {1} = viewName(owner(), glossOf(owner()))
+#: src/page.html
+msgid "They compare the glosses, so they are proposed for {1} only."
+msgstr ""
+
+#: src/page.html
+msgid "Find matches"
+msgstr ""
+
+#: src/page.html
+msgid "Propose terms that share a name"
+msgstr ""
+
+#. {n} = a number
+#: src/page.html
+msgid "{n} new match"
+msgid_plural "{n} new matches"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/page.html
+msgid "No new matches found."
+msgstr ""
+
+#: src/page.html
+msgid "Propose likely matches by score"
+msgstr ""
+
+#: src/page.html
+msgid "Pairs that are each other's best match, with a score of 60 or more"
+msgstr ""
+
+#: src/page.html
+msgid "No new matches scored 60 or more."
+msgstr ""
+
+#: src/page.html
+msgid "A FLEx dictionary project"
+msgstr ""
+
+#: src/page.html
+msgid "A FieldWorks Language Explorer backup. You choose the headword and gloss languages, and each sense becomes a term. Your links can be saved into a new backup for FLEx."
+msgstr ""
+
+#: src/page.html
+msgid "A spreadsheet of terms or matches"
+msgstr ""
+
+#: src/page.html
+msgid "Save it from Excel, Numbers, or Google Sheets as CSV. Excel files (.xlsx) cannot be opened."
+msgstr ""
+
+#: src/page.html
+msgid "A vocabulary or thesaurus"
+msgstr ""
+
+#: src/page.html
+msgid "SKOS, MADS/RDF, or ISO 25964"
+msgstr ""
+
+#: src/page.html
+msgid "An ontology"
+msgstr ""
+
+#: src/page.html
+msgid "Library authority records"
+msgstr ""
+
+#: src/page.html
+msgid "MARC 21 authorities, not records for books"
+msgstr ""
+
+#: src/page.html
+msgid "Matches between two lists"
+msgstr ""
+
+#: src/page.html
+msgid "SSSOM, SKOS, OWL, or the Alignment format. Open the two lists as well."
+msgstr ""
+
+#: src/page.html
+msgid "Work saved from this page"
+msgstr ""
+
+#: src/page.html
+msgid "A whole project, with its lists and answers"
+msgstr ""
+
+#: src/page.html
+msgid "A translation of this page"
+msgstr ""
+
+#: src/page.html
+msgid "For another language. Lists and settings has the text to translate."
+msgstr ""
+
+#: src/page.html
+msgid "Which files can I open?"
+msgstr ""
+
+#: src/page.html
+msgid "You need two lists of terms, usually one file each. A FLEx backup (.fwbackup) is enough by itself: it can be on both sides, to link its senses to each other. The page works out the format from what is in the file."
+msgstr ""
+
+#: src/page.html
+msgid "What you have"
+msgstr ""
+
+#: src/page.html
+msgid "File names end in"
+msgstr ""
+
+#: src/page.html
+msgid "What it can be"
+msgstr ""
+
+#: src/page.html
+msgid "Making a list in a spreadsheet"
+msgstr ""
+
+#: src/page.html
+msgid "The first row holds the headings. Only “name” is required. “broader” gives the id or name of the term above, and | separates several values."
+msgstr ""
+
+#: src/page.html
+msgid ""
+"id,name,other names,broader,definition\n"
+"1,Dog,Hound | Canine,,A tame relative of the wolf\n"
+"2,Beagle,,1,A small dog that hunts by scent"
+msgstr ""
+
+#: src/page.html
+msgid "Choose files"
+msgstr ""
+
+#: src/page.html
+msgid "You can also drop files anywhere on this page. They stay on your computer."
+msgstr ""
+
+#. {1} = one.name
+#: src/page.html
+msgid "{1} is open. Now open a second list."
+msgstr ""
+
+#: src/page.html
+msgid "Match the terms of two vocabularies"
+msgstr ""
+
+#: src/page.html
+msgid "Open two lists of terms, see their matches as lines, and say which are right. Then save the matches in a standard format."
+msgstr ""
+
+#: src/page.html
+msgid "Your files stay on your computer."
+msgstr ""
+
+#: src/page.html
+msgid "They are read by this page and never sent anywhere."
+msgstr ""
+
+#: src/page.html
+msgid "Or try an example"
+msgstr ""
+
+#: src/page.html
+msgid "You can also drop files anywhere on this page. Files with matches can be opened too, before or after their lists."
+msgstr ""
+
+#: src/page.html
+msgid "Whole project, to open here again"
+msgstr ""
+
+#: src/page.html
+msgid "Matches, in a standard format"
+msgstr ""
+
+#: src/page.html
+msgid "A new FLEx backup, with my links in it"
+msgstr ""
+
+#: src/page.html
+msgid "One list of terms, in a standard format"
+msgstr ""
+
+#: src/page.html
+msgid "Save the file"
+msgstr ""
+
+#. {1} = src.name
+#: src/page.html
+msgid "Made from {1}, which is not changed. If you have edited the project in FLEx since then, choose a newer backup."
+msgstr ""
+
+#. {1} = titles[v]
+#: src/page.html
+msgid "Choose the backup of {1} to add your links to. It is not changed."
+msgstr ""
+
+#: src/page.html
+msgid "There is nothing new to add yet."
+msgstr ""
+
+#: src/page.html
+msgid "Project"
+msgstr ""
+
+#: src/page.html
+msgid "Backup"
+msgstr ""
+
+#: src/page.html
+msgid "Links between entries are only added. One that you undo here stays in FLEx if it was there before. To test your work, in FLEx, restore the new backup under another project name and check for new relationships."
+msgstr ""
+
+#: src/page.html
+msgid "Links in the headwords' language use the project's relations. Links in a gloss language get relations that name it, such as Specific (English). Thus new relations added and identified by the gloss language name are intended to only indicate relationships in that language."
+msgstr ""
+
+#: src/page.html
+msgid "Holds every list, match, and answer. Keep a copy: a browser can clear what it stores."
+msgstr ""
+
+#. {1} = titles[V.l]
+#: src/page.html
+msgid "The senses of {1}"
+msgstr ""
+
+#. {1} = titles[V.l]; {2} = titles[V.r]
+#: src/page.html
+msgid "{1} and {2}"
+msgstr ""
+
+#: src/page.html
+msgid "Every list that is open"
+msgstr ""
+
+#: src/page.html
+msgid "Include proposed matches that nobody has reviewed"
+msgstr ""
+
+#: src/page.html
+msgid "Web address, such as https://creativecommons.org/publicdomain/zero/1.0/"
+msgstr ""
+
+#: src/page.html
+msgid "License"
+msgstr ""
+
+#. {1} = viewName(owner(), view)
+#: src/page.html
+msgid "Only the matches as seen in {1}. For another language, switch to it first."
+msgstr ""
+
+#. {1} = many(ms.length, "match", "matches"); {2} = waiting.toLocaleString(I.locale())
+#: src/page.html
+msgid "{1}, {2} of them not reviewed."
+msgstr ""
+
+#: src/page.html
+msgid "There is nothing to save yet. Only matches with an answer are saved."
+msgstr ""
+
+#. {1} = made.join(` ${_("and")} `)
+#: src/page.html
+msgid "{1}: terms without web addresses. Made-up ones, starting with \"urn:vocabulary-matcher:\", stand in for them."
+msgstr ""
+
+#: src/page.html
+msgid "Between"
+msgstr ""
+
+#: src/page.html
+msgid "Format"
+msgstr ""
+
+#: src/page.html
+msgid "Include its confirmed matches to the other lists"
+msgstr ""
+
+#. {1} = viewName(x, glossOf(x))
+#: src/page.html
+msgid "Matches with FLEx projects are those seen in {1}."
+msgstr ""
+
+#. {1} = many(n, "term has", "terms have")
+#: src/page.html
+msgid "{1} no web address. Made-up ones, starting with \"urn:vocabulary-matcher:\", stand in for them."
+msgstr ""
+
+#. {n} = a number
+#: src/page.html
+msgid "{n} term has"
+msgid_plural "{n} terms have"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/page.html
+msgid "List"
+msgstr ""
+
+#: src/page.html
+msgid "Optional"
+msgstr ""
+
+#: src/page.html
+msgid "Your name"
+msgstr ""
+
+#: src/page.html
+msgid "Name of the list"
+msgstr ""
+
+#: src/page.html
+msgid "Gloss languages…"
+msgstr ""
+
+#: src/page.html
+msgid "Choose which gloss languages to use. Your links stay."
+msgstr ""
+
+#: src/page.html
+msgid "Remove"
+msgstr ""
+
+#. {1} = x.name
+#: src/page.html
+msgid "Remove {1} and all its matches?"
+msgstr ""
+
+#: src/page.html
+msgid "Lists"
+msgstr ""
+
+#: src/page.html
+msgid "No list is open."
+msgstr ""
+
+#: src/page.html
+msgid "Add an example"
+msgstr ""
+
+#. {1} = many(project.waiting.length, "match is", "matches are")
+#: src/page.html
+msgid "{1} waiting for a list that has their terms."
+msgstr ""
+
+#. {n} = a number
+#: src/page.html
+msgid "{n} match is"
+msgid_plural "{n} matches are"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/page.html
+msgid "Your answers"
+msgstr ""
+
+#: src/page.html
+msgid "The name is written beside the answers you give from now on, and goes into the files you save."
+msgstr ""
+
+#: src/page.html
+msgid "Language"
+msgstr ""
+
+#: src/page.html
+msgid "To add a language, save the text to translate, fill it in with a program such as Poedit, and open the file here. To correct a translation, save that one."
+msgstr ""
+
+#: src/page.html
+msgid "Save the text to translate"
+msgstr ""
+
+#. {1} = I.inTongue(I.locale())
+#: src/page.html
+msgid "Save the {1} translation"
+msgstr ""
+
+#: src/page.html
+msgid "Open a translation"
+msgstr ""
+
+#: src/page.html
+msgid "Start over"
+msgstr ""
+
+#: src/page.html
+msgid "Clear everything"
+msgstr ""
+
+#: src/page.html
+msgid "Clear every list, match, answer, and version from this browser? Files you saved are not touched."
+msgstr ""
+
+#. {1} = VERSION
+#: src/page.html
+msgid "Vocabulary Matcher {1}"
+msgstr ""
+
+#: src/page.html
+msgid "MIT license"
+msgstr ""
+
+#. {1} = text
+#: src/i18n.js
+msgid "The plural rule of the translation cannot be read: {1}"
+msgstr ""
+
+#. {1} = n + 1
+#: src/i18n.js
+msgid "The translation file is broken in line {1}."
+msgstr ""
+
+#: src/i18n.js
+msgid "This is not a .po file: it has no heading."
+msgstr ""
+
+#: src/i18n.js
+msgid "The translation file does not say which language it is."
+msgstr ""
+
+#: src/rdf.js
+msgid "The XML's entities grow too large."
+msgstr ""
+
+#. {1} = lineOf(text, at)
+#: src/rdf.js
+msgid "The XML stops partway, in line {1}."
+msgstr ""
+
+#: src/rdf.js
+msgid "The XML stops partway."
+msgstr ""
+
+#. {1} = name; {2} = lineOf(text, at)
+#: src/rdf.js
+msgid "The XML is broken: </{1}> in line {2} closes nothing."
+msgstr ""
+
+#. {1} = lineOf(text, at)
+#: src/rdf.js
+msgid "The XML is broken in line {1}."
+msgstr ""
+
+#: src/rdf.js
+msgid "There is no XML in the file."
+msgstr ""
+
+#. {1} = lineOf(text, at); {2} = what
+#: src/rdf.js
+msgid "The Turtle is broken in line {1}: {2}."
+msgstr ""
+
+#. {1} = c
+#: src/rdf.js
+msgid "\"{1}\" is missing"
+msgstr ""
+
+#. {1} = m[1]
+#: src/rdf.js
+msgid "the prefix \"{1}:\" is not declared"
+msgstr ""
+
+#: src/rdf.js
+msgid "a list is not closed"
+msgstr ""
+
+#: src/rdf.js
+msgid "a data type is missing"
+msgstr ""
+
+#: src/rdf.js
+msgid "a value is missing"
+msgstr ""
+
+#: src/rdf.js
+msgid "a property is missing"
+msgstr ""
+
+#: src/rdf.js
+msgid "a prefix has no name"
+msgstr ""
+
+#: src/rdf.js
+msgid "a subject is missing"
+msgstr ""
+
+#. {1} = one
+#: src/rdf.js
+msgid "This JSON-LD needs a context from {1}, which is not fetched. Save it as expanded JSON-LD, Turtle, or RDF/XML."
+msgstr ""
+
+#. {1} = iri
+#: src/rdf.js
+msgid "RDF/XML cannot write the property {1}."
+msgstr ""
+
+#: src/project.js
+msgid "This is not a Vocabulary Matcher project."
+msgstr ""
+
+#: src/project.js
+msgid "An unknown answer."
+msgstr ""
+
+#: src/project.js
+msgid "A term cannot be linked to itself."
+msgstr ""
+
+#: src/project.js
+msgid "These terms do not make a group."
+msgstr ""
+
+#: src/project.js
+msgid "There is no such version."
+msgstr ""
+
+#. {1} = named.length
+#: src/formats.js
+msgid "The file names {1} schemes. They are kept together as one list."
+msgstr ""
+
+#: src/formats.js
+msgid "The file has no SKOS concepts, classes, MADS authorities, or matches."
+msgstr ""
+
+#. {1} = many(odd, "match", "matches")
+#: src/formats.js
+msgid "{1} left out: a relation or expression this program does not know."
+msgstr ""
+
+#. {1} = at.n + 1
+#: src/formats.js
+msgid "No column is called \"name\", so column {1} is used."
+msgstr ""
+
+#: src/formats.js
+msgid "The first row is not headings, so the first column is taken as names."
+msgstr ""
+
+#. {1} = many(twice, "row")
+#: src/formats.js
+msgid "{1} repeated an identifier, and the last was kept."
+msgstr ""
+
+#. {n} = a number
+#: src/formats.js
+msgid "{n} row"
+msgid_plural "{n} rows"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = many(odd, "row")
+#: src/formats.js
+msgid "{1} left out: the relation is not known."
+msgstr ""
+
+#. {1} = [...unknown].slice(0, 8).join(", ")
+#: src/formats.js
+msgid "These prefixes are not declared in the file: {1}. Their terms may not be found."
+msgstr ""
+
+#. {1} = many(odd, "row")
+#: src/formats.js
+msgid "{1} left out: no term, or a relation this program does not know."
+msgstr ""
+
+#. {1} = many(out.length, "record")
+#: src/formats.js
+msgid "The MARC file is broken after {1}."
+msgstr ""
+
+#. {n} = a number
+#: src/formats.js
+msgid "{n} record"
+msgid_plural "{n} records"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = many(odd, "record or link", "records or links")
+#: src/formats.js
+msgid "{1} left out: no heading, or no web address for the other term."
+msgstr ""
+
+#. {n} = a number
+#: src/formats.js
+msgid "{n} record or link"
+msgid_plural "{n} records or links"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/formats.js
+msgid "The file has no MARC authority records. Records for books and other items are not lists of terms."
+msgstr ""
+
+#: src/formats.js
+msgid "The ISO 25964 file has no thesaurus."
+msgstr ""
+
+#: src/formats.js
+msgid "This is a spreadsheet or a zip file. Save the spreadsheet as CSV, or unzip the file, and open that."
+msgstr ""
+
+#. {1} = many(old, "record")
+#: src/formats.js
+msgid "{1} may use the older MARC-8 letters, so accented letters may be wrong. MARCXML is safer."
+msgstr ""
+
+#: src/formats.js
+msgid "This is not a text file, so it is not a list of terms or matches."
+msgstr ""
+
+#: src/formats.js
+msgid "The file is not in UTF-8, so it was read as Windows text. Check the accented letters."
+msgstr ""
+
+#: src/formats.js
+msgid "The file is empty."
+msgstr ""
+
+#: src/formats.js
+msgid "This is a web page, not a data file."
+msgstr ""
+
+#. {1} = top.name
+#: src/formats.js
+msgid "This XML is not a kind this program knows. It starts with <{1}>."
+msgstr ""
+
+#. {1} = many(n, "match", "matches"); {2} = why
+#: src/formats.js
+msgid "{1} left out: {2}"
+msgstr ""
+
+#: src/formats.js
+msgid "SKOS cannot say that two terms do not match."
+msgstr ""
+
+#. {1} = many(either, '"exactly these together" match', '"exactly these together" matches')
+#: src/formats.js
+msgid "{1} written as narrower links, because SKOS cannot say \"exactly\"."
+msgstr ""
+
+#. {n} = a number
+#: src/formats.js
+msgid "{n} \"exactly these together\" match"
+msgid_plural "{n} \"exactly these together\" matches"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/formats.js
+msgid "SKOS cannot say \"both combined\"."
+msgstr ""
+
+#: src/formats.js
+msgid "a pair that is not the same is not written."
+msgstr ""
+
+#. {1} = many(loose, "close or related match", "close or related matches")
+#: src/formats.js
+msgid "{1} written with SKOS's words, because OWL has none."
+msgstr ""
+
+#. {n} = a number
+#: src/formats.js
+msgid "{n} close or related match"
+msgid_plural "{n} close or related matches"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/formats.js
+msgid "MADS has no word for them."
+msgstr ""
+
+#: src/formats.js
+msgid "MARC has no place for them."
+msgstr ""
+
+#: src/formats.js
+msgid "this format's basic level has no place for groups or for pairs that are not the same."
+msgstr ""
+
+#. {1} = many(loose, "close or related match", "close or related matches")
+#: src/formats.js
+msgid "{1} written with SKOS's address for the relation. Other programs may not know it."
+msgstr ""
+
+#: src/flex.js
+msgid "The backup is not whole. Copy it again, or make a new backup in FLEx."
+msgstr ""
+
+#: src/flex.js
+msgid "The backup's list of files is damaged, or the file is too large to open here."
+msgstr ""
+
+#: src/flex.js
+msgid "The backup has a password. Make one without."
+msgstr ""
+
+#: src/flex.js
+msgid "The backup is damaged."
+msgstr ""
+
+#: src/flex.js
+msgid "The backup is packed in a way this page cannot read."
+msgstr ""
+
+#: src/flex.js
+msgid "This browser is too old to unpack a backup. Update it, or unzip the backup and open the .fwdata file."
+msgstr ""
+
+#: src/flex.js
+msgid "The backup is damaged, so it could not be unpacked."
+msgstr ""
+
+#: src/flex.js
+msgid "The FLEx project stops partway. Copy it again, or make a new backup in FLEx."
+msgstr ""
+
+#: src/flex.js
+msgid "There is no FLEx project in this backup."
+msgstr ""
+
+#: src/flex.js
+msgid "This FLEx project has no senses yet, so there is nothing to match."
+msgstr ""
+
+#. {1} = many(lost, "sense"); {2} = called(headword, languages, I.locale())
+#: src/flex.js
+msgid "{1} left out: no headword in {2}."
+msgstr ""
+
+#. {1} = many(untold[k], "sense has", "senses have"); {2} = called(ws, languages, I.locale())
+#: src/flex.js
+msgid "{1} no gloss in {2}. Only the headword is listed."
+msgstr ""
+
+#. {n} = a number
+#: src/flex.js
+msgid "{n} sense has"
+msgid_plural "{n} senses have"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = many(index.bare, "entry", "entries")
+#: src/flex.js
+msgid "{1} left out: no senses. Such entries are often variants of another."
+msgstr ""
+
+#. {n} = a number
+#: src/flex.js
+msgid "{n} entry"
+msgid_plural "{n} entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = many(large, "lexical relation")
+#: src/flex.js
+msgid "{1} with more than 30 members not shown. The project keeps them."
+msgstr ""
+
+#. {n} = a number
+#: src/flex.js
+msgid "{n} lexical relation"
+msgid_plural "{n} lexical relations"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = many(no, '"not the same" answer')
+#: src/flex.js
+msgid "{1} left out: FLEx has no place for them."
+msgstr ""
+
+#. {n} = a number
+#: src/flex.js
+msgid "{n} \"not the same\" answer"
+msgid_plural "{n} \"not the same\" answers"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = many(odd, "link")
+#: src/flex.js
+msgid "{1} between senses left out: FLEx has no lexical relation for them."
+msgstr ""
+
+#: src/flex.js
+msgid "This is not a FLEx backup."
+msgstr ""
+
+#. {1} = p.vocabularies[v].name
+#: src/flex.js
+msgid "This backup is of another project. Choose a backup of {1}."
+msgstr ""
+
+#: src/flex.js
+msgid "This project has no list of lexical relations, so new ones cannot be added."
+msgstr ""
+
+#. {1} = FIELD
+#: src/flex.js
+msgid "This project already has its own field called {1}, of another kind. Rename it in FLEx first."
+msgstr ""
+
+#: src/flex.js
+msgid "The new copy did not read back as it should, so it was not saved."
+msgstr ""
+
+#. {1} = many(made.length, "lexical relation"); {2} = [...per].map(([k, n]) => `${k} ${n}`).join(", ")
+#: src/flex.js
+msgid "{1} added: {2}."
+msgstr ""
+
+#. {1} = fresh.map((r) => r.name).join(", ")
+#: src/flex.js
+msgid "New in the project's list of lexical relations: {1}."
+msgstr ""
+
+#. {1} = many(had, "link was", "links were")
+#: src/flex.js
+msgid "{1} in the project already."
+msgstr ""
+
+#. {n} = a number
+#: src/flex.js
+msgid "{n} link was"
+msgid_plural "{n} links were"
+msgstr[0] ""
+msgstr[1] ""
+
+#. {1} = many(told.length, "sense"); {2} = FIELD
+#: src/flex.js
+msgid "{1} with matches in other lists, in a field called {2}."
+msgstr ""
+
+#. {1} = many(inside, "link")
+#: src/flex.js
+msgid "{1} left out: both senses are in one entry, and that relation is between entries."
+msgstr ""
+
+#. {1} = many(away, "answer")
+#: src/flex.js
+msgid "{1} left out: the sense is not in this backup."
+msgstr ""
+
+#: src/match-core.js
+msgid "the same gloss"
+msgstr ""
+
+#: src/match-core.js
+msgid "the same name"
+msgstr ""
+
+#: src/match-core.js
+msgid "one has the other's name, or they share another name"
+msgstr ""
+
+#. {1} = Math.round(name * 100)
+#: src/match-core.js
+msgid "glosses {1}% alike"
+msgstr ""
+
+#. {1} = Math.round(name * 100)
+#: src/match-core.js
+msgid "names {1}% alike"
+msgstr ""
+
+#: src/match-core.js
+msgid "different glosses"
+msgstr ""
+
+#: src/match-core.js
+msgid "different names"
+msgstr ""
+
+#. {1} = shared.map((w) => whole(w).toLowerCase()).join(", ")
+#: src/match-core.js
+msgid "definitions share {1}"
+msgstr ""
+
+#: src/match-core.js
+msgid "definitions share no words"
+msgstr ""
+
+#: src/match-core.js
+msgid "no definitions to compare"
+msgstr ""
+
+#: src/match-core.js
+msgid "both link to the same item or address"
+msgstr ""
+
+#. {1} = left[pair[0]].n
+#: src/match-core.js
+msgid "their broader terms match ({1})"
+msgstr ""
+
+#: src/match-core.js
+msgid "their broader terms have the same name"
+msgstr ""
+
+#: src/match-core.js
+msgid "their broader terms are matched with other terms"
+msgstr ""

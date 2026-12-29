@@ -1,0 +1,20 @@
+id,name,other names,broader,definition
+https://example.org/car-types/car,Car,Automobile | Motor car,,A road vehicle with four wheels that carries a few people
+https://example.org/car-types/by-shape,Cars by shape,,https://example.org/car-types/car,Cars sorted by the form of the body
+https://example.org/car-types/sedan,Sedan,Saloon,https://example.org/car-types/by-shape,A car with a closed trunk separate from the seats
+https://example.org/car-types/hatchback,Hatchback,,https://example.org/car-types/by-shape,A car with a rear door that lifts to open the whole back
+https://example.org/car-types/station-wagon,Station wagon,Estate car,https://example.org/car-types/by-shape,A car with a long roof over the luggage space
+https://example.org/car-types/coupe,Coupe,Coupé,https://example.org/car-types/by-shape,A car with two doors and a sloping roof
+https://example.org/car-types/convertible,Convertible,Cabriolet | Drop-top,https://example.org/car-types/by-shape,A car with a roof that folds away or comes off
+https://example.org/car-types/suv,SUV,Sport utility vehicle,https://example.org/car-types/by-shape,"A tall car with a roomy body, often with four-wheel drive"
+https://example.org/car-types/minivan,Minivan,People carrier,https://example.org/car-types/by-shape,"A tall, boxy car with three rows of seats"
+https://example.org/car-types/pickup,Pickup truck,Pickup,https://example.org/car-types/by-shape,A vehicle with an open bed behind the cab
+https://example.org/car-types/by-power,Cars by power,,https://example.org/car-types/car,Cars sorted by what makes them go
+https://example.org/car-types/gasoline-car,Gasoline car,Petrol car,https://example.org/car-types/by-power,A car that burns gasoline
+https://example.org/car-types/electric-car,Electric car,EV | Battery electric vehicle,https://example.org/car-types/by-power,A car that runs only on a battery
+https://example.org/car-types/hybrid-car,Hybrid car,Hybrid,https://example.org/car-types/by-power,A car with both an engine and an electric motor
+https://example.org/car-types/by-use,Cars by use,,https://example.org/car-types/car,Cars sorted by what people want them for
+https://example.org/car-types/sports-car,Sports car,,https://example.org/car-types/by-use,"A low, quick car made for the pleasure of driving"
+https://example.org/car-types/muscle-car,Muscle car,,https://example.org/car-types/by-use,An American car with a large engine and rear-wheel drive
+https://example.org/car-types/city-car,City car,Microcar,https://example.org/car-types/by-use,A very small car for short trips
+https://example.org/car-types/off-road-car,Off-road car,Off-roader,https://example.org/car-types/by-use,A car made to be driven on rough ground

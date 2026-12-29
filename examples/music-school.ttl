@@ -1,0 +1,13 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix s: <https://example.org/music-school/> .
+
+s: a skos:ConceptScheme ; dct:title "Music school list" .
+s:instrument a skos:Concept ; skos:inScheme s: ; skos:prefLabel "Instruments" ; skos:definition "Things made for playing music." .
+s:strings a skos:Concept ; skos:inScheme s: ; skos:broader s:instrument ; skos:prefLabel "Strings" ; skos:altLabel "String instruments" ; skos:definition "Instruments whose sound comes from a stretched string." .
+s:fiddle a skos:Concept ; skos:inScheme s: ; skos:broader s:strings ; skos:prefLabel "Fiddle" ; skos:altLabel "Violin" ; skos:definition "The smallest bowed string instrument taught here." .
+s:harp a skos:Concept ; skos:inScheme s: ; skos:broader s:strings ; skos:prefLabel "Harp" ; skos:definition "A large frame of strings, plucked with the fingers." .
+s:winds a skos:Concept ; skos:inScheme s: ; skos:broader s:instrument ; skos:prefLabel "Wind and brass" ; skos:definition "Every instrument that is blown." .
+s:flute a skos:Concept ; skos:inScheme s: ; skos:broader s:winds ; skos:prefLabel "Flute" ; skos:definition "A pipe played by blowing across a hole." .
+s:horn a skos:Concept ; skos:inScheme s: ; skos:broader s:winds ; skos:prefLabel "Horn" ; skos:definition "A coiled brass tube with a wide bell." .
+s:song a skos:Concept ; skos:inScheme s: ; skos:prefLabel "Song" ; skos:definition "Words set to music." .

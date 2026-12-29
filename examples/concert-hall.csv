@@ -1,0 +1,10 @@
+id,name,other names,broader,definition
+https://example.org/concert-hall/1,Musical instruments,Instruments,,Objects for making music
+https://example.org/concert-hall/2,String instruments,Strings | Chordophones,https://example.org/concert-hall/1,Instruments that sound by a vibrating string
+https://example.org/concert-hall/3,Violin,,https://example.org/concert-hall/2,A small bowed instrument with four strings
+https://example.org/concert-hall/4,Harp,,https://example.org/concert-hall/2,A plucked instrument with a triangular frame
+https://example.org/concert-hall/5,Woodwinds,,https://example.org/concert-hall/1,Blown instruments with a reed or an open edge
+https://example.org/concert-hall/6,Brass,,https://example.org/concert-hall/1,Blown instruments sounded by the lips
+https://example.org/concert-hall/7,Flute,,https://example.org/concert-hall/5,A blown pipe without a reed
+https://example.org/concert-hall/8,Piccolo,,https://example.org/concert-hall/7,A small flute with a high range
+https://example.org/concert-hall/9,Ticket,,,A paper or code that lets a person in

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Examplish is an invented language, for trying Vocabulary Matcher. This is not a complete FLEx project, so FLEx itself cannot open it. -->
+<languageproject version="7000072">
+<rt class="MoStemAllomorph" guid="16fba640-50dd-5708-a2f7-c3eb5d74dc41">
+<Form>
+<AUni ws="qaa">nàpi</AUni>
+</Form>
+<MorphType>
+<objsur guid="ad1ee597-b532-5017-a887-22b431e3ebd1" t="r" />
+</MorphType>
+</rt>
+<rt class="LexDb" guid="1b365121-b31d-5ef6-9b9a-6763e6e12a72">
+<References>
+<objsur guid="24f41d29-11ff-5523-b35e-e43b682e004e" t="o" />
+</References>
+</rt>
+<rt class="LexEntry" guid="1d81c5c7-3b99-5363-bad2-3c2f900af7a2">
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="1f81a99f-a641-5726-b7d0-66511d8fc0fd" t="o" />
+</LexemeForm>
+<Senses>
+<objsur guid="29a18863-3dd7-5f43-82af-9191d03a60a8" t="o" />
+</Senses>
+</rt>
+<rt class="MoStemAllomorph" guid="1f81a99f-a641-5726-b7d0-66511d8fc0fd">
+<Form>
+<AUni ws="qaa">vèki</AUni>
+</Form>
+<MorphType>
+<objsur guid="ad1ee597-b532-5017-a887-22b431e3ebd1" t="r" />
+</MorphType>
+</rt>
+<rt class="CmPossibilityList" guid="24f41d29-11ff-5523-b35e-e43b682e004e">
+<ListVersion val="0" />
+<Possibilities>
+<objsur guid="b77a435c-ea5e-11de-9a66-0013722f8dec" t="o" />
+<objsur guid="b770ba08-ea5e-11de-9ca9-0013722f8dec" t="o" />
+</Possibilities>
+</rt>
+<rt class="LexSense" guid="29a18863-3dd7-5f43-82af-9191d03a60a8">
+<Definition>
+<AStr ws="en">
+<Run ws="en">A furry animal that flies at night</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">bat</AUni>
+<AUni ws="fr">chauve-souris</AUni>
+</Gloss>
+</rt>
+<rt class="LexSense" guid="2e422c48-a8e2-5a88-a0a2-c4d6b75d1acf">
+<Definition>
+<AStr ws="en">
+<Run ws="en">A small furry animal with a long tail</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">mouse</AUni>
+<AUni ws="fr">souris</AUni>
+</Gloss>
+</rt>
+<rt class="LangProject" guid="3de80307-0160-5b85-b05b-05515e81c1b9">
+<CurVernWss>
+<Uni>qaa</Uni>
+</CurVernWss>
+<CurAnalysisWss>
+<Uni>en fr</Uni>
+</CurAnalysisWss>
+</rt>
+<rt class="MoStemAllomorph" guid="5d3d1f84-1bd2-5d32-bdd8-6c9d29b04266">
+<Form>
+<AUni ws="qaa">sàpú</AUni>
+</Form>
+<MorphType>
+<objsur guid="ad1ee597-b532-5017-a887-22b431e3ebd1" t="r" />
+</MorphType>
+</rt>
+<rt class="LexEntry" guid="672caadd-20a7-52f7-b40c-48231e56e3a2">
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="8e7a4cb5-b9aa-5a9a-aafe-3ec6f74a57ab" t="o" />
+</LexemeForm>
+<Senses>
+<objsur guid="7e71cc5b-c5ca-55c0-9502-dcafe1bc646c" t="o" />
+</Senses>
+</rt>
+<rt class="LexSense" guid="7440be6e-c2be-516a-a06a-36d3895c19a8">
+<Definition>
+<AStr ws="en">
+<Run ws="en">An insect with large wings</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">butterfly</AUni>
+<AUni ws="fr">papillon</AUni>
+</Gloss>
+</rt>
+<rt class="LexEntry" guid="748fcc47-eb55-5e81-89df-e1e405bc7ede">
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="5d3d1f84-1bd2-5d32-bdd8-6c9d29b04266" t="o" />
+</LexemeForm>
+<Senses>
+<objsur guid="d3c8d4fa-9270-580f-a3e4-c00d27856190" t="o" />
+</Senses>
+</rt>
+<rt class="MoStemAllomorph" guid="7aece5e8-b0a7-5b92-bd2d-188cc2d0f58f">
+<Form>
+<AUni ws="qaa">tólu</AUni>
+</Form>
+<MorphType>
+<objsur guid="ad1ee597-b532-5017-a887-22b431e3ebd1" t="r" />
+</MorphType>
+</rt>
+<rt class="LexSense" guid="7e71cc5b-c5ca-55c0-9502-dcafe1bc646c">
+<Definition>
+<AStr ws="en">
+<Run ws="en">An animal with fur</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">mammal</AUni>
+<AUni ws="fr">mammifère</AUni>
+</Gloss>
+</rt>
+<rt class="MoStemAllomorph" guid="8e7a4cb5-b9aa-5a9a-aafe-3ec6f74a57ab">
+<Form>
+<AUni ws="qaa">gadù</AUni>
+</Form>
+<MorphType>
+<objsur guid="ad1ee597-b532-5017-a887-22b431e3ebd1" t="r" />
+</MorphType>
+</rt>
+<rt class="MoStemAllomorph" guid="8eef3f22-2f48-5bd3-9d09-3e7958e283f1">
+<Form>
+<AUni ws="qaa">rúno</AUni>
+</Form>
+<MorphType>
+<objsur guid="ad1ee597-b532-5017-a887-22b431e3ebd1" t="r" />
+</MorphType>
+</rt>
+<rt class="LexEntry" guid="944a1fd4-538b-54de-a117-f47aa5ac6654">
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="8eef3f22-2f48-5bd3-9d09-3e7958e283f1" t="o" />
+</LexemeForm>
+<Senses>
+<objsur guid="2e422c48-a8e2-5a88-a0a2-c4d6b75d1acf" t="o" />
+</Senses>
+</rt>
+<rt class="LexSense" guid="9cb36e65-cee9-585a-ba68-17a2050cabda">
+<Definition>
+<AStr ws="en">
+<Run ws="en">A snake that lives in water</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">river snake</AUni>
+<AUni ws="fr">serpent de rivière</AUni>
+</Gloss>
+</rt>
+<rt class="MoStemAllomorph" guid="a4755abc-70d3-5f20-b017-84ef9d09f1c0">
+<Form>
+<AUni ws="qaa">hémi</AUni>
+</Form>
+<MorphType>
+<objsur guid="ad1ee597-b532-5017-a887-22b431e3ebd1" t="r" />
+</MorphType>
+</rt>
+<rt class="LexEntry" guid="a4bf8311-b00f-5b30-a91b-d2259f2d0161">
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="a4755abc-70d3-5f20-b017-84ef9d09f1c0" t="o" />
+</LexemeForm>
+<Senses>
+<objsur guid="eac74ca5-330a-5fde-a040-39e1347c7774" t="o" />
+</Senses>
+</rt>
+<rt class="MoMorphType" guid="ad1ee597-b532-5017-a887-22b431e3ebd1">
+
+</rt>
+<rt class="LexEntry" guid="ad21f5db-35fd-545b-bfe6-940e0fa138b4">
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="7aece5e8-b0a7-5b92-bd2d-188cc2d0f58f" t="o" />
+</LexemeForm>
+<Senses>
+<objsur guid="e84c19cc-8f3d-5dc9-b141-eab070fb8bf3" t="o" />
+</Senses>
+</rt>
+<rt class="LexRefType" guid="b770ba08-ea5e-11de-9ca9-0013722f8dec" ownerguid="24f41d29-11ff-5523-b35e-e43b682e004e">
+<Abbreviation>
+<AUni ws="en">spec</AUni>
+</Abbreviation>
+<MappingType val="3" />
+<Name>
+<AUni ws="en">Specific</AUni>
+</Name>
+<ReverseAbbreviation>
+<AUni ws="en">gen</AUni>
+</ReverseAbbreviation>
+<ReverseName>
+<AUni ws="en">Generic</AUni>
+</ReverseName>
+</rt>
+<rt class="LexRefType" guid="b77a435c-ea5e-11de-9a66-0013722f8dec" ownerguid="24f41d29-11ff-5523-b35e-e43b682e004e">
+<Abbreviation>
+<AUni ws="en">syn</AUni>
+</Abbreviation>
+<MappingType val="0" />
+<Name>
+<AUni ws="en">Synonyms</AUni>
+</Name>
+</rt>
+<rt class="LexEntry" guid="d20b593d-95bb-5bef-976a-c7f058386273">
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="ef62c895-244c-5108-9cfb-6a16cbab29e6" t="o" />
+</LexemeForm>
+<Senses>
+<objsur guid="9cb36e65-cee9-585a-ba68-17a2050cabda" t="o" />
+</Senses>
+</rt>
+<rt class="LexSense" guid="d3c8d4fa-9270-580f-a3e4-c00d27856190">
+<Definition>
+<AStr ws="en">
+<Run ws="en">A bird that hunts at night</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">owl</AUni>
+<AUni ws="fr">hibou</AUni>
+</Gloss>
+</rt>
+<rt class="LexSense" guid="e84c19cc-8f3d-5dc9-b141-eab070fb8bf3">
+<Definition>
+<AStr ws="en">
+<Run ws="en">An animal with feathers</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">bird</AUni>
+<AUni ws="fr">oiseau</AUni>
+</Gloss>
+</rt>
+<rt class="LexSense" guid="eac74ca5-330a-5fde-a040-39e1347c7774">
+<Definition>
+<AStr ws="en">
+<Run ws="en">A long animal with no legs</Run>
+</AStr>
+</Definition>
+<Gloss>
+<AUni ws="en">snake</AUni>
+<AUni ws="fr">serpent</AUni>
+</Gloss>
+</rt>
+<rt class="LexEntry" guid="ebe10051-d233-52a3-b505-138f4ddd2a91">
+<HomographNumber val="0" />
+<LexemeForm>
+<objsur guid="16fba640-50dd-5708-a2f7-c3eb5d74dc41" t="o" />
+</LexemeForm>
+<Senses>
+<objsur guid="7440be6e-c2be-516a-a06a-36d3895c19a8" t="o" />
+</Senses>
+</rt>
+<rt class="MoStemAllomorph" guid="ef62c895-244c-5108-9cfb-6a16cbab29e6">
+<Form>
+<AUni ws="qaa">kòlu</AUni>
+</Form>
+<MorphType>
+<objsur guid="ad1ee597-b532-5017-a887-22b431e3ebd1" t="r" />
+</MorphType>
+</rt>
+</languageproject>

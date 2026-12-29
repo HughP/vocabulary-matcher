@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Vocabulary Matcher</title>
+<style>
+:root { --bg:#f4f6fa; --field:#fff; --panel:#f3efe6; --hover:#e3e9f3; --ink:#0a0a0a; --soft:#505664; --rule:#cacfd9; --pick:#d5e3f6; --accent:#1a66bd; --edge:#767c89; --on:#fff;
+        --proposed:#1a66bd; --confirmed:#0f7040; --added:#8a2bbf; --rejected:#b3261e; --none:#6b7280; --group:#9c4f00; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111722; --field:#1b2433; --panel:#2a2620; --hover:#243044; --ink:#e8ecf4; --soft:#a6b0c2; --rule:#3a475f; --pick:#243f68; --accent:#82b4f7; --edge:#74819b; --on:#0d1420;
+          --proposed:#82b4f7; --confirmed:#4bcb8c; --added:#d59bf7; --rejected:#ff8d85; --none:#929db1; --group:#f0a856; } }
+/* __FONTS__ */
+/* Charis has the letters and stacked accents of most languages written in Latin or Cyrillic. FLEx words use it whole, so that no word mixes fonts. */
+.flex .row, .flex .top input, .flex .card h2, .flex .card p:not(.soft), .flex .others button, .flex .names, .flex #answer .soft, .flex #odd .name, .flex #odd .say, .tries, #fwname { font-family:Charis, "Charis SIL", system-ui, sans-serif; }
+.flex .row span, .flex .row small.gloss { line-height:27px; } .flex .card h2 { line-height:1.6; }
+* { box-sizing:border-box; }
+html, body { height:100%; }
+body { margin:0; font:14px/1.45 system-ui, sans-serif; color:var(--ink); background:var(--bg); display:flex; flex-direction:column; }
+header { padding:8px 14px; border-bottom:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+h1 { font-size:16px; margin:0; }
+label { color:var(--soft); }
+select, input, button { font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--rule); border-radius:6px; padding:4px 9px; }
+button { cursor:pointer; } button:not(.main, .link, #same, [aria-pressed=true]):enabled:hover { background:var(--hover); }
+button:disabled { opacity:.45; cursor:default; }
+:focus-visible { outline:2px solid var(--proposed); outline-offset:1px; }
+#show { display:flex; flex-wrap:wrap; gap:6px; }
+#show button, #views button { display:inline-flex; align-items:center; gap:7px; }
+#show button[aria-pressed=true], #views button[aria-pressed=true], #hide[aria-pressed=true], #under[aria-pressed=true], #cover[aria-pressed=true] { background:var(--pick); border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+#show svg { flex:none; }
+#show b, #views button b { font-variant-numeric:tabular-nums; }
+main { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(70px,16vw,220px) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+.top { padding:8px 14px; display:flex; gap:8px; align-items:center; border-bottom:1px solid var(--rule); min-width:0; }
+.top select { font-weight:600; max-width:50%; }
+.top input { flex:1; min-width:0; } 
+#mid { justify-content:center; padding:8px 4px; }
+.col { overflow:auto; position:relative; }
+.col > div { position:relative; }
+.row { position:absolute; left:0; right:0; height:28px; display:flex; align-items:center; gap:8px; padding:0 10px 0 14px; cursor:pointer; white-space:nowrap; }
+.row span { overflow:hidden; text-overflow:ellipsis; flex:1; }
+.row small { color:var(--soft); flex:none; }
+.row small.gloss { flex:0 1 auto; overflow:hidden; text-overflow:ellipsis; font-weight:400; }
+.row span.word { flex:0 1 auto; } #left .row { justify-content:flex-end; }
+.row:hover { background:var(--hover); }
+.row.on { background:var(--pick); font-weight:600; }
+.row i { width:10px; height:10px; border-radius:50%; flex:none; background:var(--c); }
+.row i.none { background:none; border:2px solid var(--none); }
+#left .row { text-align:right; }
+#right .row i { order:-1; }
+#right .row span { flex:0 1 auto; }
+#lines { width:100%; height:100%; display:block; overflow:hidden; }
+#lines path { fill:none; }
+#lines .hit { stroke:transparent; stroke-width:12; cursor:pointer; }
+.proposed { --c:var(--proposed); } .confirmed { --c:var(--confirmed); } .added { --c:var(--added); } .rejected { --c:var(--rejected); } .group { --c:var(--group); }
+#desk { border-top:2px solid var(--rule); background:var(--panel); padding:10px 14px; display:grid; gap:14px;
+        grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr); height:min(340px,44vh); }
+.card { overflow:auto; }
+.card h2 { font-size:15px; margin:0; }
+.card p { margin:4px 0; white-space:pre-line; }
+.card .where, .soft { color:var(--soft); font-size:13px; }
+.card a { color:inherit; }
+.others { display:flex; flex-wrap:wrap; gap:5px; margin:3px 0 6px; }
+.others button { padding:1px 8px; font-size:13px; }
+.others button.is { border-color:var(--c); border-width:2px; }
+#answer { display:flex; flex-direction:column; gap:7px; text-align:center; overflow:auto; }
+#answer .state { font-weight:600; color:var(--c, var(--soft)); }
+#same { background:var(--confirmed); color:var(--on); border-color:transparent; font-weight:600; }
+#same.new { background:var(--added); }
+#lines text { font:600 12px system-ui, sans-serif; fill:var(--group); text-anchor:middle; paint-order:stroke; stroke:var(--bg); stroke-width:5px; }
+#answer .pair { display:flex; gap:6px; } #answer .pair button { flex:1; } #answer .pair select { flex:1; min-width:0; }
+#error { color:var(--rejected); font-weight:600; }
+kbd { font:12px ui-monospace, monospace; border:1px solid currentColor; border-radius:4px; padding:0 4px; opacity:.75; }
+@media (max-width:760px) {
+  body { font-size:13px; } h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } header { padding:6px 10px; gap:6px; } #show { gap:4px; } #show button { padding:2px 7px; gap:5px; }
+  main { grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr); } .top { flex-wrap:wrap; padding:6px 8px; } .top select { max-width:none; width:100%; }
+  #desk { grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr); gap:10px; padding:8px 10px; } }
+.empty { padding:20px 14px; color:var(--soft); }
+[hidden] { display:none !important; }
+.guide table { border-collapse:collapse; width:100%; } .guide th, .guide td { text-align:left; vertical-align:top; padding:5px 10px 5px 0; border-bottom:1px solid var(--rule); } .guide td:nth-child(2) { font-family:ui-monospace,monospace; font-size:.92em; } .guide pre { background:var(--bg); padding:8px 10px; overflow:auto; font-size:12px; }
+#welcome { flex:1; overflow:auto; padding:32px 20px; } #welcome > div { max-width:720px; margin:0 auto; } #welcome h2 { font-size:20px; margin:0 0 8px; }
+.main { background:var(--accent); color:var(--on); border-color:transparent; font-weight:600; }
+#views:not([hidden]) ~ #desk { height:min(300px,34vh); }
+button.link { background:none; border:0; padding:0; text-decoration:underline; color:inherit; font:inherit; }
+#kept { color:var(--soft); font-size:13px; margin-left:auto; } #kept .link { font-size:inherit; color:inherit; } .bad { color:var(--rejected); font-weight:600; } #kept.bad { color:var(--rejected); font-weight:600; }
+dialog { width:min(620px,calc(100vw - 24px)); max-height:88vh; overflow:auto; color:var(--ink); background:var(--field); border:1px solid var(--rule); border-radius:10px; padding:18px 20px; }
+dialog::backdrop { background:#0007; } dialog h2 { font-size:17px; margin:0 0 10px; } dialog h3 { font-size:14px; margin:16px 0 6px; } dialog p, dialog ul { margin:6px 0; } dialog ul { padding-left:20px; }
+.fields { display:grid; grid-template-columns:auto minmax(0,1fr); gap:7px 12px; align-items:center; } .fields > :is(input,select) { width:100%; } .ticks { display:flex; flex-direction:column; gap:3px; max-height:150px; overflow:auto; } .ticks label { color:inherit; } .fields .wide { grid-column:1 / -1; }
+.end { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-top:14px; } .one { display:flex; gap:8px; align-items:center; margin:6px 0; } .one input { flex:1; min-width:0; } .one small { color:var(--soft); white-space:nowrap; }
+pre { white-space:pre-wrap; font-size:12px; }
+body.over main, body.over #welcome { outline:4px dashed var(--proposed); outline-offset:-8px; }
+#lines .hint { stroke:var(--none); stroke-width:2; stroke-dasharray:1 6; stroke-linecap:round; } #lines .dir { fill:var(--none); font-size:11px; }
+.row .flag { color:var(--rejected); font-weight:700; }
+#odd { border-top:2px solid var(--rejected); padding:8px 14px; max-height:46vh; overflow:auto; } #odd summary { font-weight:600; cursor:pointer; }
+#odd:not([hidden]) + #desk { height:min(210px,28vh); }
+#odd .both { display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center; margin-top:8px; } #odd .say { flex:1 1 260px; max-width:560px; } #odd p { margin:0 0 6px; }
+.square { display:grid; grid-template-columns:minmax(90px,1fr) 84px minmax(90px,1fr); flex:1 1 380px; max-width:620px; }
+.square > * { padding:2px 6px; } .square .name { border:2px solid var(--confirmed); border-radius:6px; font-weight:600; text-align:center; }
+.square .eq { align-self:center; padding:0; text-align:center; font-size:12px; color:var(--confirmed); border-bottom:3px solid var(--confirmed); line-height:1.2; margin-bottom:14px; }
+.square .tie { min-height:38px; margin-left:50%; padding:6px 0 6px 9px; font-size:12.5px; border-left:3px solid var(--ink); } .square .tie.not { border-left:3px dashed var(--rejected); color:var(--rejected); }
+.row .flag.looked, #key .looked { color:var(--soft); }
+#key { flex:none; border-top:1px solid var(--rule); padding:5px 14px; display:flex; flex-wrap:wrap; gap:2px 16px; font-size:12px; max-height:25vh; overflow:auto; }
+#colophon { flex:none; border-top:1px solid var(--rule); padding:4px 14px; display:flex; flex-wrap:wrap; gap:1px 14px; font-size:11.5px; color:var(--soft); }
+#colophon button { font:inherit; color:inherit; background:none; border:0; padding:0; text-decoration:underline; cursor:pointer; } #colophon button:enabled:hover { background:none; }
+#key span { display:inline-flex; align-items:center; gap:6px; } #key svg { flex:none; } #key i { width:10px; height:10px; border-radius:50%; background:var(--c); } #key i.none { background:none; border:2px solid var(--none); }
+#key em { font-style:normal; font-weight:700; } #key .flag:not(.looked) { color:var(--rejected); } #key u { width:22px; height:12px; background:var(--pick); border:1px solid var(--rule); }
+.version { border-top:1px solid var(--rule); padding-top:8px; } .version > div { flex:1; min-width:0; overflow-wrap:anywhere; } #box .version small { color:var(--soft); white-space:normal; } .version button { flex:none; }
+.vh { position:absolute !important; width:1px; height:1px; overflow:hidden !important; clip-path:inset(50%); white-space:nowrap; }
+select, input { border-color:var(--edge); } button { min-height:24px; } #answer > * { flex-shrink:0; } #tongue { margin-left:auto; } #ways { margin-left:auto; display:flex; gap:14px; } #colophon button { min-height:0; }
+.col:focus .row.at { outline:2px solid var(--accent); outline-offset:-2px; } #boxname:focus { outline:none; } .quiet kbd { display:none; }
+@media (forced-colors:active) { .row i, #key i, #key u { forced-color-adjust:none; } .row.on { outline:2px solid Highlight; outline-offset:-2px; } button[aria-pressed=true] { outline:2px solid Highlight; } }
+#colophon { background:var(--accent); color:var(--on); } #colophon *, #colophon button:hover { color:inherit; background:none !important; } #colophon :focus-visible { outline-color:var(--on); }
+/* The controls are in bands, one for each kind, with its name at the left: the page itself, the matches, how the lists are arranged, the languages, and the two lists. */
+header { background:var(--field); border-bottom:2px solid var(--rule); padding:7px 14px; }
+.band { flex:none; display:flex; border-bottom:1px solid var(--rule); font-size:13px; }
+.band > b { flex:0 0 112px; display:flex; align-items:center; padding:4px 8px 4px 14px; background:var(--hover); border-right:1px solid var(--rule); font-size:12px; line-height:1.25; overflow-wrap:anywhere; }
+.band > div { flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; padding:5px 12px; }
+.band button, .band select { padding:2px 8px; } .band label { white-space:nowrap; }
+.top { background:var(--hover); border-top:1px solid var(--rule); border-bottom-width:2px; padding-top:6px; padding-bottom:6px; }
+@media (max-width:760px) { .band > b { flex-basis:78px; padding-left:8px; } .band > div { padding:4px 6px; } }
+/* On a small screen the page scrolls, so that the desk, key, and footer never squeeze out the lists. */
+@media (max-width:700px), (max-height:620px) { html, body { height:auto; } main { flex:none; height:max(300px, 55vh); } #desk { flex:none; max-height:none; } #key { max-height:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vocabulary Matcher</h1>
+  <button id="open" class="main">Open files</button><button id="save">Save</button><button id="setup">Lists and settings</button><button id="versions" title="Save a named copy of your matches, or go back to one">Versions</button>
+  <input id="files" type="file" multiple hidden>
+  <span id="kept" role="status"><button id="saved" class="link" title="It is on this computer only, and it can be erased. Select this to see what that means and how to keep a copy." hidden></button></span>
+  <label id="tongue"><span lang="en">Language</span> <select id="language" lang="en" aria-label="Language"></select></label>
+</header>
+<section class="band" id="pairings"><b>Matches</b>
+  <div id="show" role="group" aria-label="Which terms to show"></div>
+</section>
+<section class="band" id="arrange" role="group" aria-labelledby="arranging"><b id="arranging">Arrange</b>
+  <div>
+    <label>Order <select id="order"><option value="name">A to Z</option><option value="beside">Matches side by side</option><option value="tree">By broader term</option></select></label>
+    <label>Review <select id="turn" title="Which proposal comes next when you press J"><option value="list">In list order</option><option value="strong">Highest score first</option><option value="weak">Lowest score first</option></select></label>
+    <button id="hide" aria-pressed="false" title="Hide the pairs that are confirmed, matched, or grouped, on both sides">Hide finished pairs</button>
+    <button id="under" aria-pressed="false" title="Hide the terms that are under a broader term in the other list">Hide narrower terms</button>
+    <button id="cover" aria-pressed="false" title="Hide the terms that have no match of their own but are already under one of your matches, because of where their own list puts them">Hide terms under a match</button>
+  </div>
+</section>
+<section id="welcome" hidden></section>
+<section id="views" class="band" role="group" aria-label="Whose view of the senses" hidden></section>
+<main hidden>
+  <div class="top"><select id="vl" aria-label="Left vocabulary"></select><input id="fl" type="search" placeholder="Find on the left" aria-label="Find on the left"></div>
+  <div class="top" id="mid"><button id="swap" title="Swap sides" aria-label="Swap sides">⇄</button></div>
+  <div class="top"><select id="vr" aria-label="Right vocabulary"></select><input id="fr" type="search" placeholder="Find on the right" aria-label="Find on the right"></div>
+  <div class="col" id="left" tabindex="0" role="listbox" aria-multiselectable="true" aria-label="Left terms"><div></div></div>
+  <svg id="lines" aria-hidden="true"></svg>
+  <div class="col" id="right" tabindex="0" role="listbox" aria-multiselectable="true" aria-label="Right terms"><div></div></div>
+</main>
+<section id="odd" aria-label="Where the lists disagree" hidden></section>
+<section id="desk" aria-label="The two selected terms" hidden>
+  <div class="card" id="cl"></div>
+  <div id="answer" aria-live="polite"></div>
+  <div class="card" id="cr"></div>
+</section>
+<section id="key" aria-label="Key" hidden>
+  <b>Key</b>
+  <span><svg width="26" height="10" aria-hidden="true"><path d="M0 5H26" stroke="var(--proposed)" stroke-width="3" stroke-dasharray="7 5"/></svg>Proposed, not reviewed</span>
+  <span><svg width="26" height="10" aria-hidden="true"><path d="M0 5H26" stroke="var(--confirmed)" stroke-width="3"/></svg>User confirmed</span>
+  <span><svg width="26" height="10" aria-hidden="true"><path d="M0 5H26" stroke="var(--added)" stroke-width="3"/></svg>User matched</span>
+  <span><svg width="26" height="10" aria-hidden="true"><path d="M0 5H26" stroke="var(--group)" stroke-width="3"/></svg>Broader (◂ ▸ points to the broader term), or a group (or, and)</span>
+  <span><svg width="26" height="10" aria-hidden="true"><path d="M0 5H26" stroke="var(--rejected)" stroke-width="3" stroke-dasharray="2 5"/></svg>Not the same</span>
+  <span><svg width="26" height="10" aria-hidden="true"><path d="M0 5H26" stroke="var(--none)" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/></svg>Implied by a match, not saved</span>
+  <span><i class="confirmed"></i>Has a match, in its line's color</span>
+  <span><i class="none"></i>No match</span>
+  <span><em class="flag">⚑</em>The lists disagree</span>
+  <span><em class="flag looked">⚐</em>Disagreement reviewed</span>
+  <span><u></u>Selected</span>
+</section>
+<footer id="colophon">
+  <span><b>Vocabulary Matcher</b> <span id="built">__VERSION__, __DATE__</span></span>
+  <span>© 2026 Hugh Paterson III</span>
+  <span><button id="license">MIT License</button></span>
+  <span><button id="where" title="It is on this computer only, and it can be erased. Select this to see what that means and how to keep a copy."></button> <span>Nothing is sent anywhere.</span></span>
+  <span id="ways"><button id="letters" title="Letters such as Y, N, and J answer and move on"></button></span>
+</footer>
+<dialog id="box" aria-labelledby="boxname"></dialog>
+<!-- SCRIPTS -->
+<script>
+"use strict";
+const { _, N_, many } = MatcherWords, I = MatcherWords, P = MatcherProject, F = MatcherFormats, X = MatcherFlex, VERSION = "__VERSION__", BUILT = "__DAY__", LICENSE = `__LICENSE__`, OFL = `__OFL__`;
+const C = MatchCore, H = 28, $ = (id) => document.getElementById(id);
+const KINDS = { all: N_("All"), proposed: N_("Proposed"), confirmed: N_("User confirmed"), added: N_("User matched"), group: N_("Groups, broader"), rejected: N_("Not the same"), none: N_("Unmatched"), odd: N_("Disagreements"), looked: N_("Disagreements reviewed") };
+const DASH = { proposed: "7 5", rejected: "2 5" }, RANK = ["group", "added", "confirmed", "proposed", "rejected"];
+let project = P.create(), titles = {}, data = { terms: {}, pairs: [], groups: [] }, links = [], own = new Map(), rows = { l: [], r: [] }, order, marks, by, pick = { l: null, r: null }, more = { l: [], r: [] }, hide = false, under = false, cover = false, implied = [], above, below, odd = new Map(), oddly, show = "all", driver = null, frame = 0;
+const V = { l: "", r: "" }, box = { l: $("left"), r: $("right") };
+const web = (t) => [t.url, t.uri].find((u) => /^https?:/i.test(u || ""));
+const other = (s) => (s === "l" ? "r" : "l"), terms = (s) => data.terms[V[s]];
+
+const el = (tag, set, ...kids) => { const e = Object.assign(document.createElement(tag), set || {}); e.append(...kids.filter((k) => k !== null && k !== undefined)); return e; };
+/* A FLEx project can be on both sides, to link its senses to each other. Each link is then there both ways around. */
+const isFlex = (v) => !!project.vocabularies[v] && project.vocabularies[v].source === "FLEx", one = () => V.l === V.r, once = (p) => !one() || (p.group ? p.side === "l" : p.l === p.a[1]);
+/* Whose view of the senses is shown: "" is the headwords' language, and a code is a translation. Each has its own links. */
+let view = "", pairWas = "";
+/* The FLEx project whose languages the views are, when the two lists have one. */
+const owner = () => P.ownerOf(project, V.l, V.r), here = () => (owner() ? P.layer(project, owner(), view) : project);
+const shown = (a, b) => (a === V.l && b === V.r) || (a === V.r && b === V.l);
+const glossOf = (v) => P.glossOf(project, v);
+const viewsOf = (v) => [...new Set(["", ...P.glossesOf(project, v), ...Object.keys(project.layers[v] || {})])];
+const viewName = (v, w) => X.called(w || P.langOf(project, v, "lang"), project.vocabularies[v].languages, I.locale()) || (w ? w : _("the headwords' language"));
+function drawViews() {
+  const f = owner(); $("views").hidden = !f; if (!f) return;
+  const to = titles[V.l === f ? V.r : V.l], native = viewName(f, "");
+  $("views").replaceChildren(el("b", { textContent: one() ? _("Links as seen in") : _("Matches as seen in") }), el("div", {}, ...viewsOf(f).map((w) => {
+    const x = P.view(P.layer(project, f, w)); x.pairs = x.pairs.filter((p) => shown(p.a[0], p.b[0])); x.groups = x.groups.filter((g) => shown(g.whole[0], g.parts[0][0]));
+    const made = x.pairs.filter((p) => p.state !== "proposed" && p.state !== "rejected").length + x.groups.filter((g) => g.state === "accepted").length, wait = x.pairs.filter((p) => p.state === "proposed").length;
+    const b = el("button", { textContent: viewName(f, w), onclick: () => look(w) }, el("b", { textContent: (one() ? many(made, "link") : many(made, "match", "matches")) + (wait ? _`, ${wait} proposed` : "") })); b.setAttribute("aria-pressed", w === view); return b;
+  }), el("span", { className: "soft", textContent: one() ? (view ? _`How the ${viewName(f, view)} glossed concepts are related may not be the same as how those concepts hold in ${native}.` : _`How speakers of ${native} group these meanings. Nothing is proposed here, because the glosses cannot show it.`)
+    : view ? _`How the ${viewName(f, view)} glossed concepts are related via ${to} may not be the same as how those concepts hold in ${native}.` : _`Where speakers of ${native} would put these meanings in ${to}. Nothing is proposed here, because the glosses cannot show it.` })));
+}
+function look(w) { view = w; Object.assign(data, P.view(here())); relink(); reorder(); refilter(); legend(); reveal(); keep(); }
+/* What the other views say of the two senses selected. */
+function elsewhere() {
+  const f = owner();
+  return viewsOf(f).filter((w) => w !== view).map((w) => {
+    const x = P.view(P.layer(project, f, w)), p = C.between(x.pairs, V.l, V.r).find((q) => q.l === pick.l && q.r === pick.r), g = C.grouped(x.groups, V.l, V.r).find((q) => q.l === pick.l && q.r === pick.r && q.state === "group");
+    const r = p && relationOf(p), said = g ? (g.side === "l" ? _("left is broader") : _("right is broader")) : !p ? _("no answer yet") : p.state === "rejected" ? (one() ? _("not linked") : _("not the same")) : (r ? relationText(r, p.rel.first[1] === pick.l ? "l" : "r") : (one() ? { same: "synonyms", related: "compare" } : { same: _("same concept"), close: _("close match") })[p.kind] || p.kind) + (p.state === "proposed" ? _(", only proposed") : "");
+    return el("div", { className: "soft" }, `In ${viewName(f, w)}: ${said}. `, el("button", { className: "link", textContent: one() ? _`Show the ${viewName(f, w)} links` : _`Show the ${viewName(f, w)} matches`, onclick: () => look(w) }));
+  });
+}
+const relations = () => { const had = (project.vocabularies[V.l].relations || []).filter((r) => !r.base && (!r.view || r.view === view)); return [...had, ...Object.values(X.USUAL).filter((u) => !had.some((r) => r.id === u.id))]; };
+const relationOf = (p) => p.rel && relations().find((r) => r.id === p.rel.id);
+const chosen = (s) => (pick[s] === null ? [] : [pick[s], ...more[s]]);
+const SAY = { either: N_("or"), both: N_("and") };
+const linkOf = (l, r) => links.find((p) => p.l === l && p.r === r);
+const active = (s, id) => (by[s].get(id) || []).filter((p) => C.ACTIVE.has(p.state));
+const best = (s, id) => RANK.find((k) => (by[s].get(id) || []).some((p) => p.state === k && C.ACTIVE.has(k)));
+
+function relink() {
+  const f = owner(); if (f && view && P.speakIn(project, f, view)) scored = null;  // the glosses shown are those of the view
+  links = [...C.between(data.pairs, V.l, V.r), ...C.grouped(data.groups || [], V.l, V.r)];
+  by = { l: new Map(), r: new Map() }; own = new Map();
+  for (const p of links) if (p.group) { const k = p.side + data.groups.indexOf(p.group); own.set(k, [...(own.get(k) || []), p]); }
+  for (const p of links) for (const s of ["l", "r"]) by[s].set(p[s], [...(by[s].get(p[s]) || []), p]);
+  scores = null; infer();
+}
+/* ---- Implied links and disagreements: worked out from the "same" matches each time, and never saved ---- */
+const nameOf = (s, id) => terms(s)[id].n, listName = (s) => titles[V[s]], keyOf = (p) => p.l + "\n" + p.r;
+function infer() {
+  implied = C.implied(links, terms("l"), terms("r")); above = { l: new Map(), r: new Map() }; below = { l: new Map(), r: new Map() }; odd = new Map(); oddly = { l: new Map(), r: new Map() };
+  const put = (map, k, p) => map.set(k, [...(map.get(k) || []), p]);
+  for (const p of implied) { const o = other(p.side); put(below[p.side], p[p.side], p); put(above[o], p[o], p); }
+  const looked = C.lookedAt(data.looked, V.l, V.r);
+  for (const d of C.disagreements(links, terms("l"), terms("r"))) put(odd, keyOf(d), Object.assign(d, { looked: looked(d) }));
+  for (const [d] of odd.values()) for (const s of ["l", "r"]) oddly[s].set(d[s], (oddly[s].get(d[s]) || new Set()).add(oddState(d)));
+}
+/* "odd" while any disagreement on this pair waits, "looked" when all have been reviewed. */
+const oddState = (p) => { const all = odd.get(keyOf(p)); return all && (all.every((d) => d.looked) ? "looked" : "odd"); };
+const hintOf = (l, r) => implied.find((p) => p.l === l && p.r === r);
+/* How a match was found is kept in English in the project and its files, and put in the page's language here. */
+N_("same name"); N_("a shared name"); N_("a shared gloss"); N_("the score"); N_("matched by a person"); N_("matched by a language model");
+N_("Animals and breeds"); N_("Cars and models"); N_("Musical instruments"); N_("Table, CSV"); N_("Table"); N_("Table of matches"); N_("Alignment"); N_("Alignment format, RDF/XML"); N_("MARC 21 authorities, MARCXML");
+const told = (how) => { const m = /^stated in ([^]*)$/.exec(how); return m ? _`stated in ${m[1]}` : _(how === "a shared " + "translation" ? "a shared gloss" : how); };  // as projects saved before version 1.17 say it
+const because = (p) => _`${nameOf(p.side, p[p.side])} is the same as ${nameOf(other(p.side), p.via[other(p.side)])}`;
+/* On a card: what follows from the matches for this term. */
+function follows(s, id) {
+  const o = other(s), up = above[s].get(id) || [], down = below[s].get(id) || [], out = [];
+  for (const p of up.slice(0, 3)) out.push(el("p", { className: "soft", textContent: _`Implied: narrower than ${nameOf(o, p[o])}, because ${because(p)}.` }));
+  if (down.length) out.push(el("details", {}, el("summary", { className: "soft", textContent: _`Implied: broader than ${many(down.length, "term")} in ${listName(o)}` }), el("div", { className: "others" }, ...down.map((p) => el("button", { textContent: nameOf(o, p[o]), title: _`Because ${because(p)}`, onclick: () => choose(o, p[o]) })))));
+  return out;
+}
+/* The square: two matches side by side, and which list puts one term under the other. */
+let oddOpen = true;
+function drawOdd() {
+  const d = pick.l !== null && pick.r !== null && !more.l.length && !more.r.length && odd.get(pick.l + "\n" + pick.r);
+  $("odd").hidden = !d;
+  if (!d) return;
+  const done = oddState(pick) === "looked";  // one mark covers every way this pair disagrees
+  const box = el("details", { open: oddOpen, ontoggle: () => { oddOpen = box.open; } }, el("summary", { textContent: (done ? _`⚐ Reviewed: the two lists place ${nameOf("l", pick.l)} differently` : _`⚑ The two lists place ${nameOf("l", pick.l)} differently`) + (d.length > 1 ? _` (${d.length} ways)` : "") }));
+  for (const x of d) {
+    const o = other(x.only), up = terms(o)[x[o]].p.filter((q) => terms(o)[q]).map((q) => nameOf(o, q));
+    const place = x.opposite ? _("the other way around here") : (up.length ? _`not under it here. It is under ${up.join(", ")}` : _("not under it here. It has no broader term"));
+    const tie = (s) => el("div", { className: "tie" + (s === x.only ? "" : " not"), textContent: s === x.only ? _("↑ under it here") : "✗ " + place }), tag = (s, id) => el("div", { className: "name", textContent: nameOf(s, id) }), eq = () => el("div", { className: "eq", textContent: _("same") });
+    box.append(el("div", { className: "both" },
+      el("div", { className: "square" }, el("small", { className: "soft", textContent: listName("l") }), el("span"), el("small", { className: "soft", textContent: listName("r") }),
+        tag("l", x.under.l), eq(), tag("r", x.under.r), tie("l"), el("span"), tie("r"), tag("l", x.l), eq(), tag("r", x.r)),
+      el("div", { className: "say" }, el("p", { textContent: _`${listName(x.only)} puts ${nameOf(x.only, x[x.only])} under ${nameOf(x.only, x.under[x.only])}.` + " " + (x.opposite ? _`${listName(o)} has them the other way around.` : _`${listName(o)} does not put ${nameOf(o, x[o])} under ${nameOf(o, x.under[o])}.`) }),
+        el("p", { className: "soft", textContent: _("Check both matches. If each pair does mean the same, leave them: the lists are only arranged differently.") }),
+        el("button", { textContent: _`See ${nameOf("l", x.under.l)} and ${nameOf("r", x.under.r)}`, onclick: () => { pick = { l: x.under.l, r: x.under.r }; more = { l: [], r: [] }; reveal(); } }), " ",
+        el("button", { textContent: done ? _("Not reviewed after all") : _("✓ Mark as reviewed"), onclick: () => save(() => { for (const y of d) P.look(here(), [V.l, y.l], [V.r, y.r], [y.under.l, y.under.r], !done); }, false) }), " ",
+        [...odd.values()].some((y) => oddState(y[0]) === "odd" && keyOf(y[0]) !== keyOf(x)) ? el("button", { textContent: _("Next disagreement"), onclick: nextOdd }) : null)));
+  }
+  $("odd").replaceChildren(box);
+}
+function nextOdd() {
+  const at = new Map(order.l.map((x, n) => [x.id, n])), all = [...odd.values()].map((d) => d[0]).sort((x, y) => at.get(x.l) - at.get(y.l) || (x.r < y.r ? -1 : 1));
+  const here = all.findIndex((x) => x.l === pick.l && x.r === pick.r), to = [...all.slice(here + 1), ...all.slice(0, here + 1)].find((x) => oddState(x) === "odd");
+  if (!to) return;
+  pick = { l: to.l, r: to.r }; more = { l: [], r: [] };
+  if (!rows.l.some((x) => x.id === to.l) || !rows.r.some((x) => x.id === to.r)) { show = "all"; $("fl").value = $("fr").value = ""; hiding(false); narrowing(false); covering(false); refilter(); legend(); }
+  reveal();
+}
+function covering(on) { cover = on; $("cover").setAttribute("aria-pressed", on); }
+$("cover").onclick = () => { covering(!cover); refilter(); reveal(); };
+
+function reorder() {
+  const left = C.leftOrder(terms("l"), $("order").value);
+  order = { l: left, r: C.rightOrder(terms("r"), left, terms("l"), links, $("order").value) };
+}
+function refilter() {
+  for (const s of ["l", "r"]) {
+    const typed = C.finder($(s === "l" ? "fl" : "fr").value);
+    rows[s] = order[s].filter(({ id }) => {
+      const t = terms(s)[id];
+      if (typed && ![t.n, ...t.q].some(typed)) return false;
+      if (under && C.narrower(by[s].get(id) || [], s)) return false;  // even when chosen: its card below still has Undo
+      if (cover && above[s].has(id) && !active(s, id).length) return false;  // one with a match of its own stays
+      if (hide && C.finished(by[s].get(id) || []) && !chosen(s).includes(id)) return false;  // the chosen term stays, so it can be undone
+      if (show === "all") return true;
+      if (show === "odd" || show === "looked") return !!oddly[s].get(id) && oddly[s].get(id).has(show);
+      return show === "none" ? !active(s, id).length : (by[s].get(id) || []).some((p) => p.state === show);
+    });
+    box[s].firstElementChild.style.height = rows[s].length * H + "px";
+  }
+  marks = { l: C.anchors(rows.l, rows.r, links, "l"), r: C.anchors(rows.r, rows.l, links, "r") };
+}
+function legend() {
+  const n = { proposed: 0, confirmed: 0, added: 0, rejected: 0 };
+  n.group = 0;
+  for (const p of links) if (!p.group && once(p)) n[p.state]++;
+  for (const [first] of own.values()) if (once(first)) n[first.state]++;
+  n.odd = n.looked = 0;
+  for (const [d] of odd.values()) n[oddState(d)]++;
+  const free = ["l", "r"].map((s) => Object.keys(terms(s)).filter((id) => !active(s, id).length).length);
+  $("show").replaceChildren(...Object.entries(KINDS).filter(([k]) => (k !== "odd" && k !== "looked") || n[k] || show === k).map(([k, said]) => {
+    const name = _(said);
+    const b = el("button", { onclick: () => { show = k; refilter(); legend(); reveal(); } });
+    b.setAttribute("aria-pressed", show === k);
+    if (k === "none") b.insertAdjacentHTML("beforeend", '<svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--none)" stroke-width="2"/></svg>');
+    else if (k === "odd" || k === "looked") b.append(el("span", { textContent: k === "odd" ? "⚑" : "⚐", style: k === "odd" ? "color:var(--rejected)" : "" }));
+    else if (k !== "all") b.insertAdjacentHTML("beforeend", `<svg width="26" height="10"><path d="M0 5H26" stroke="var(--${k})" stroke-width="3" ${DASH[k] ? `stroke-dasharray="${DASH[k]}"` : ""}/></svg>`);
+    b.append(name);
+    if (k === "none") b.append(el("b", { textContent: free.join(" | "), title: _("On the left | on the right") }));
+    else if (k !== "all") b.append(el("b", { textContent: n[k] }));
+    return b;
+  }));
+}
+function draw() {
+  frame = 0;
+  if (!by) return;
+  const seen = {};
+  for (const s of ["l", "r"]) {
+    const b = box[s], first = Math.max(0, Math.floor(b.scrollTop / H) - 2), last = Math.min(rows[s].length, first + Math.ceil(b.clientHeight / H) + 5);
+    seen[s] = [first, last];
+    const inside = b.firstElementChild, made = [];
+    for (let n = first; n < last; n++) {
+      const { id, depth } = rows[s][n], t = terms(s)[id], kind = best(s, id), count = active(s, id).length;
+      const row = el("div", { className: "row" + (chosen(s).includes(id) ? " on" : ""), id: `${s}-${n}`, title: t.gloss ? `${t.n} ‘${t.gloss}’` : t.n, onclick: (e) => (e.shiftKey ? add(s, id) : choose(s, id)), onmousedown: (e) => { if (e.shiftKey) e.preventDefault(); } },
+        el("span", { className: t.gloss ? "word" : "", textContent: t.n, ...(t.lang ? { lang: t.lang } : {}), dir: "auto" }), t.gloss ? el("small", { className: "gloss", textContent: `‘${t.gloss}’`, ...(t.glossLang ? { lang: t.glossLang } : {}) }) : null, oddly[s].has(id) ? (oddly[s].get(id).has("odd") ? el("small", { className: "flag", ariaHidden: "true", textContent: "⚑", title: _("The two lists place this term differently") }) : el("small", { className: "flag looked", ariaHidden: "true", textContent: "⚐", title: _("The two lists place this term differently. You have reviewed it") })) : null, count > 1 ? el("small", { textContent: many(count, "match", "matches") }) : null, el("span", { className: "vh", textContent: ", " + (kind ? _(KINDS[kind]) : _("No match")) + (oddly[s].has(id) ? ", " + (oddly[s].get(id).has("odd") ? _("The lists disagree") : _("Disagreement reviewed")) : "") }), el("i", { className: kind || "none" }));
+      row.style.top = n * H + "px";
+      if (depth) row.firstElementChild.style.paddingRight = depth * 14 + "px";
+      row.setAttribute("role", "option"); row.setAttribute("aria-selected", chosen(s).includes(id)); row.setAttribute("aria-posinset", n + 1); row.setAttribute("aria-setsize", rows[s].length);
+      made.push(row);
+    }
+    if (spotOf(s) >= first && spotOf(s) < last) made[spotOf(s) - first].classList.add("at");
+    if (!rows[s].length) made.push(el("p", { className: "empty", textContent: _("Nothing here with this filter.") }));
+    inside.replaceChildren(...made);
+    const at = spotOf(s);
+    if (at >= first && at < last) b.setAttribute("aria-activedescendant", `${s}-${at}`); else b.removeAttribute("aria-activedescendant");
+  }
+  const svg = $("lines"), w = svg.clientWidth, at = {}, parts = [];
+  for (const s of ["l", "r"]) at[s] = new Map(rows[s].map((x, n) => [x.id, n]));
+  const mine = theGroup();
+  for (const all of own.values()) {
+    const g = all[0].group, state = all[0].state;
+    if ((show !== "all" && show !== "none" && show !== state) || (state === "rejected" && show !== "rejected" && g !== mine)) continue;
+    const s = all[0].side, o = other(s), whole = at[s].get(g.whole[1]);
+    const y = (side, n) => n * H + H / 2 - box[side].scrollTop, ends = all.map((p) => at[o].get(p[o])).filter((n) => n !== undefined);
+    if (whole === undefined || !ends.length) continue;
+    const near = (side, n) => n >= seen[side][0] && n < seen[side][1];
+    if (!near(s, whole) && !ends.some((n) => near(o, n))) continue;
+    const wx = s === "l" ? 0 : w, px = w - wx, jx = s === "l" ? w * 0.55 : w * 0.45, wy = y(s, whole), wide = g === mine ? 5 : 2;
+    const curve = (x0, y0, x1, y1) => `M${x0} ${y0}C${(x0 + x1) / 2} ${y0} ${(x0 + x1) / 2} ${y1} ${x1} ${y1}`;
+    const middle = all.length > 1 ? ends.reduce((a, n) => a + y(o, n), 0) / ends.length : null, jy = middle === null ? null : (wy + middle) / 2;
+    const d = middle === null ? curve(wx, wy, px, y(o, ends[0])) : curve(wx, wy, jx, jy) + ends.map((n) => curve(jx, jy, px, y(o, n))).join("");
+    const word = (SAY[g.relation] ? _(SAY[g.relation]) : s === "l" ? "◂ broader" : "broader ▸").replace(/[&<]/g, (c) => `&#${c.charCodeAt(0)};`);
+    parts.push([g === mine, `<path d="${d}" stroke="var(--${state})" stroke-width="${wide}" ${DASH[state] ? `stroke-dasharray="${DASH[state]}"` : ""}/><text x="${all.length > 1 ? jx : w / 2}" y="${(all.length > 1 ? jy : (wy + y(o, ends[0])) / 2) + 4}">${word}</text><path class="hit" data-n="${links.indexOf(all[0])}" d="${d}"/>`]);
+  }
+  for (const p of links) {
+    if (p.group) continue;
+    if (!at.l.has(p.l) || !at.r.has(p.r) || (show === "odd" || show === "looked" ? oddState(p) !== show : show !== "all" && show !== "none" && p.state !== show)) continue;
+    const picked = pick.l === p.l && pick.r === p.r, a = at.l.get(p.l), b = at.r.get(p.r);
+    if (p.state === "rejected" && show !== "rejected" && !picked) continue;
+    if ((a < seen.l[0] || a >= seen.l[1]) && (b < seen.r[0] || b >= seen.r[1])) continue;
+    const y = a * H + H / 2 - box.l.scrollTop, z = b * H + H / 2 - box.r.scrollTop, d = `M0 ${y}C${w / 2} ${y} ${w / 2} ${z} ${w} ${z}`;
+    parts.push([picked, `<path d="${d}" stroke="var(--${p.state})" stroke-width="${picked ? 5 : 2}" ${DASH[p.state] ? `stroke-dasharray="${DASH[p.state]}"` : ""}/><path class="hit" data-n="${links.indexOf(p)}" d="${d}"/>`]);
+  }
+  if (["all", "none", "odd", "looked"].includes(show)) for (const p of implied) {  // only for the chosen terms, or they would bury the rest
+    if ((!chosen("l").includes(p.l) && !chosen("r").includes(p.r)) || !at.l.has(p.l) || !at.r.has(p.r)) continue;
+    const a = at.l.get(p.l), b = at.r.get(p.r);
+    if ((a < seen.l[0] || a >= seen.l[1]) && (b < seen.r[0] || b >= seen.r[1])) continue;
+    const y = a * H + H / 2 - box.l.scrollTop, z = b * H + H / 2 - box.r.scrollTop;
+    parts.push([-1, `<path class="hint" d="M0 ${y}C${w / 2} ${y} ${w / 2} ${z} ${w} ${z}"/><text class="dir" x="${p.side === "l" ? w * 0.8 : w * 0.2}" y="${p.side === "l" ? y + (z - y) * 0.896 + 4 : y + (z - y) * 0.104 + 4}">${p.side === "l" ? "◂" : "▸"}</text>`]);
+  }
+  svg.innerHTML = parts.sort((x, y) => x[0] - y[0]).map((x) => x[1]).join("");
+}
+const redraw = () => { if (by && !frame) frame = requestAnimationFrame(draw); };
+
+function scrolled(s) {
+  redraw();
+  if (driver !== s) return;  // only the column being scrolled by hand moves the other
+  const o = other(s), half = box[s].clientHeight / 2;
+  const to = Math.round(C.level(marks[s], (box[s].scrollTop + half) / H) * H - half);
+  const most = Math.max(0, box[o].scrollHeight - box[o].clientHeight), aim = Math.min(most, Math.max(0, to));
+  if (Math.abs(aim - box[o].scrollTop) > 1) box[o].scrollTop = aim;
+}
+/* Bring both chosen terms into view, level with each other. */
+function reveal() {
+  for (const s of ["l", "r"]) if (spot[s] !== pick[s]) spot[s] = null;
+  driver = null; drawOdd();  // first, because it changes the height of the lists
+  if (hide || under || cover) refilter();  // the pair just finished goes once another is chosen
+  for (const s of ["l", "r"]) {
+    const n = rows[s].findIndex((x) => x.id === pick[s]);
+    if (n >= 0) box[s].scrollTop = n * H - box[s].clientHeight / 2 + H / 2;
+  }
+  redraw(); desk();
+}
+/* The one term and the several, when the one is recorded as broader than each of them ("each") or narrower ("under"). */
+function broaderThanEach() {
+  if (C.shape(chosen("l"), chosen("r")) !== "group") return null;
+  const one = chosen("l").length === 1 ? "l" : "r", o = other(one);
+  const { parts, kept } = split();
+  const all = (side) => parts.every((x) => links.some((p) => p.state === "group" && p.group.relation === "narrower" && p.side === side && p[one] === pick[one] && p[o] === x));
+  const relation = all(one) ? "each" : all(o) ? "under" : null;
+  return relation ? { whole: [V[one], pick[one]], parts: parts.map((x) => [V[o], x]), kept, relation } : null;
+}
+/* The chosen terms that "broader than each" is about, and those that keep being the same concept. */
+const split = (whole) => C.underOne({ l: chosen("l"), r: chosen("r") }, whole, (l, r) => { const p = linkOf(l, r); return p && !p.group && !(one() && p.state === "proposed") ? p.state : ""; });
+/* The group that has exactly the chosen terms. */
+function theGroup() {
+  const l = chosen("l"), r = chosen("r"), same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+  const p = links.find((x) => x.group && same([x.group.whole[1]], x.side === "l" ? l : r) && same(x.group.parts.map((y) => y[1]), x.side === "l" ? r : l));
+  return p && p.group;
+}
+function takeGroup(p) {
+  const o = other(p.side), parts = p.group.parts.map((x) => x[1]);
+  pick = { [p.side]: p.group.whole[1], [o]: parts[0] }; more = { [p.side]: [], [o]: parts.slice(1) };
+}
+/* Shift-click: add a term to the choice, or take it out, and leave the other side as it is. */
+function add(s, id) {
+  spot[s] = id;
+  const now = chosen(s), next = now.includes(id) ? now.filter((x) => x !== id) : [...now, id];
+  pick[s] = next.length ? next[0] : null; more[s] = next.slice(1);
+  redraw(); desk();
+}
+function choose(s, id) {
+  spot.l = spot.r = null; spot[s] = id;
+  if (one() && s === "r" && pick.l !== null) { pick.r = id; more.r = []; redraw(); return desk(); }  // the left stays, so that a sense can have several links
+  const o = other(s), found = [...active(s, id)].sort((x, y) => RANK.indexOf(x.state) - RANK.indexOf(y.state));
+  const joined = found.some((p) => p[o] === pick[o]);
+  // A term with no match keeps the other side's choice, so that two unmatched terms can be put together.
+  const keep = !found.length && pick[o] !== null && !active(o, pick[o]).length;
+  if (found.length && found[0].group) { takeGroup(found[0]); return reveal(); }
+  more = { l: [], r: [] };
+  pick[s] = id;
+  if (!joined && !keep) pick[o] = found.length ? found[0][o] : null;
+  if (found.length) reveal(); else { redraw(); desk(); }
+}
+function put(s, id) {
+  const l = s === "l" ? id : pick.l, r = s === "r" ? id : pick.r, p = l !== null && r !== null && linkOf(l, r);
+  if (p && p.group) takeGroup(p); else { pick[s] = id; more = { l: [], r: [] }; }
+  reveal();
+}
+
+const tongue = (s, ws) => X.called(ws || "", project.vocabularies[V[s]].languages);
+function card(s) {
+  const id = pick[s], where = $(s === "l" ? "cl" : "cr"), o = other(s);
+  if (id === null) {
+    const from = pick[o];
+    where.replaceChildren(el("p", { className: "soft", textContent: from === null ? _`Select a term in ${titles[V[s]]}.` : _`No match selected. Click any term in ${titles[V[s]]}, or try one of these:` }));
+    if (from !== null) where.append(likely(o, from));
+    return;
+  }
+  if (more[s].length) {
+    where.replaceChildren(el("div", { className: "where", textContent: titles[V[s]] + " · " + many(chosen(s).length, "term") }), ...chosen(s).flatMap((x) => {
+      const t = terms(s)[x]; return [el("h2", {}, t.gloss ? `${t.n} ‘${t.gloss}’` : t.n), el("p", { textContent: t.def || _("No definition given.") })]; }));
+    return;
+  }
+  const t = terms(s)[id], told = P.meanings(t.gloss), names = t.q.filter((n) => n.toLowerCase() !== t.n.toLowerCase() && !told.includes(n));
+  const broader = t.p.map((p) => terms(s)[p] && terms(s)[p].n).filter(Boolean);
+  where.replaceChildren(...[
+    el("div", { className: "where", textContent: titles[V[s]] + (broader.length ? " · " + _`under ${broader.join(", ")}` : "") }),
+    el("h2", t.lang ? { lang: t.lang, dir: "auto" } : {}, web(t) ? el("a", { href: web(t), target: "_blank", rel: "noopener noreferrer", textContent: t.n }) : t.n),
+    t.gloss ? el("p", {}, `‘${t.gloss}’ `, el("small", { className: "soft", textContent: tongue(s, t.glossLang) })) : null,
+    ...Object.entries(t.glosses || {}).filter(([ws, x]) => ws !== t.glossLang && x.gloss).map(([ws, x]) => el("p", { className: "soft names" }, el("span", { lang: ws, dir: "auto", textContent: `‘${x.gloss}’` }), " ", el("small", { textContent: tongue(s, ws) }))),
+    t.lang ? el("p", { className: "soft", textContent: _`Headword in ${tongue(s, t.lang)}` }) : null,
+    names.length ? el("p", { className: "soft names", textContent: _`Also: ${names.join("; ")}` }) : null,
+    el("p", { className: t.def ? "" : "soft", textContent: t.def || _("No definition given.") }),
+    t.links ? el("p", { className: "soft" }, "Wikipedia: ", ...Object.entries(t.links).filter(([, u]) => /^https:/.test(u)).flatMap(([lang, url]) => [el("a", { href: url, target: "_blank", rel: "noopener noreferrer", textContent: lang }), " "])) : null].filter(Boolean));
+  where.append(...follows(s, id));
+  const rest = (by[s].get(id) || []);
+  if (rest.length > 1 || (rest.length && !linkOf(pick.l, pick.r))) where.append(el("div", { className: "soft", textContent: _("Its matches:") }),
+    el("div", { className: "others" }, ...rest.map((p) => el("button", { className: "is " + p.state, textContent: terms(o)[p[o]].n, title: _(KINDS[p.state]), onclick: () => put(o, p[o]) }))));
+  if (pick[o] !== null) where.append(el("details", { ontoggle: (e) => { if (e.target.open && e.target.children.length < 2) e.target.append(likely(s, id)); } }, el("summary", { className: "soft", textContent: one() ? _`Senses with similar ${viewName(V.l, glossOf(V.l))} glosses` : owner() ? _`Other likely matches, by ${viewName(owner(), glossOf(owner()))} gloss` : _("Other likely matches") })));
+}
+function likely(s, id) {
+  const o = other(s);
+  const not = new Set((by[s].get(id) || []).map((p) => p[o]));
+  if (one()) not.add(id);
+  const found = C.best(scoring(), s, id, not, 6);
+  return el("div", { className: "others" }, ...(found.length ? found.map((x) => el("button", { textContent: `${terms(o)[x.id].n}${one() && terms(o)[x.id].gloss ? ` ‘${terms(o)[x.id].gloss}’` : ""} ${x.score}`, title: _`Score ${x.score}: ${x.why.join("; ")}`, onclick: () => put(o, x.id) })) : [el("span", { className: "soft", textContent: _("No likely match found.") })]));
+}
+function desk() {
+  drawViews();
+  card("l"); card("r");
+  const a = $("answer"), p = pick.l !== null && pick.r !== null ? linkOf(pick.l, pick.r) : null, both = pick.l !== null && pick.r !== null;
+  let why = null;
+  const waiting = links.filter((x) => x.state === "proposed" && once(x)).length, itself = one() && chosen("l").some((x) => chosen("r").includes(x));
+  const next = el("button", { id: "next", onclick: goNext, disabled: !waiting }, waiting ? _("Next to review") : owner() && !view ? _("Nothing to review") : _("All reviewed"), waiting ? " " : null, waiting ? el("kbd", { textContent: "J" }) : null);
+  a.className = p ? p.state : "";
+  a.replaceChildren(el("div", { className: "state", textContent: p ? _(KINDS[p.state]) : itself ? _("The same sense is on both sides") : both ? (one() ? _("Not linked yet") : _("Not matched yet")) : _("Select a term on each side") }));
+  const kind = C.shape(chosen("l"), chosen("r")), g = theGroup() || broaderThanEach(), button = (text, k, f, set) => el("button", { onclick: f, ...set }, text + (k ? " " : ""), k ? el("kbd", { textContent: k }) : null);
+  const name = (v, i) => data.terms[v][i].n;
+  if (g && owner()) a.firstElementChild.textContent += ", " + _`in ${viewName(owner(), view)}`;
+  if (itself) a.append(el("div", { className: "soft", textContent: _("Select another sense on the right to link them.") }));
+  else if (g) {
+    a.className = g.state === "proposed" || g.state === "rejected" ? g.state : "group";
+    const parts = g.parts.map((x) => name(...x));
+    a.firstElementChild.textContent = { either: _("Exactly these together"), both: _("Both combined"), narrower: _("Broader and narrower"), each: _("Broader than each"), under: _("Narrower than each") }[g.relation];
+    a.append(el("div", { className: "soft", textContent: [g.relation === "each" ? _`${name(...g.whole)} is broader than ${parts.join(", ")}` : g.relation === "under" ? _`${name(...g.whole)} is narrower than ${parts.join(", ")}` : g.relation === "narrower" ? _`${name(...g.whole)} is broader than ${parts[0]}` : `${name(...g.whole)} = ${parts.join(` ${_(SAY[g.relation])} `)}`,
+      (g.relation === "each" || g.relation === "under") && g.kept.length ? _`Its match with ${g.kept.map((x) => name(g.parts[0][0], x)).join(", ")} stays` : "", g.how && _`Found by: ${told(g.how)}`, g.day && _`Answered ${g.day}`].filter(Boolean).join(". ") }));
+    if (g.state === "proposed" || g.state === "rejected") a.append(button(_("Yes, this is right"), "Y", () => group(g.relation), { id: "same" }));
+    if (g.state === "proposed") a.append(button(_("No"), "N", () => group("different"))); else a.append(undoButton(button, () => group("cleared")));
+  } else if (kind === "many") {
+    a.className = ""; a.firstElementChild.textContent = _("Several on both sides");
+    a.append(el("div", { className: "soft", textContent: _("A group needs just one term on one side. Shift-click a term to take it out.") }));
+  } else if (kind === "group") {
+    a.className = "group"; a.firstElementChild.textContent = _("One term for several");
+    const known = implied.filter((p) => chosen("l").includes(p.l) && chosen("r").includes(p.r)).length, all = Math.max(chosen("l").length, chosen("r").length);
+    if (known) a.append(el("div", { className: "soft", textContent: known === all ? _("All of these are already implied by a match, so they need no broader link.") : many(known, "of these is already implied by a match, so it needs no broader link.", "of these are already implied by a match, so they need no broader link.") }));
+    const lone = chosen("l").length === 1 ? "l" : "r", o = other(lone);
+    const whole = terms(lone)[pick[lone]].n, parts = chosen(o).map((x) => terms(o)[x].n);
+    const mark = lone === "l" ? ">" : "<", { parts: under, kept } = split(), called = (list) => list.map((x) => terms(o)[x].n).join(", ");
+    a.append(button(_("Broader than each"), mark, () => group("narrower"), { title: _`${whole} covers ${called(under)}, and more` }), el("div", { className: "soft", textContent: kept.length ? _`Broader than ${called(under)}. Its match with ${called(kept)} stays` : _("It covers these and more") }),
+      button(_("Narrower than each"), mark === ">" ? "<" : ">", () => group("under"), { title: _`${called(under)}: each covers ${whole}, and more` }), el("div", { className: "soft", textContent: _("Each of these covers it and more") }),
+      ...(one() ? [] : [button(_("Exactly these together"), "E", () => group("either"), { title: _`${whole} is ${parts.join(` ${_("or")} `)}, and nothing else` }), el("div", { className: "soft", textContent: _("It covers these and nothing else") }),
+      button(_("Both combined"), "B", () => group("both"), { title: _`${whole} means ${parts.join(` ${_("and")} `)} together` }), el("div", { className: "soft", textContent: _("It applies only when all do") })]));
+  } else {
+    if (p) {
+      const r = relationOf(p), fit = r ? relationText(r, p.rel.first[1] === pick.l ? "l" : "r") : one() ? { same: _("Synonyms"), related: _("Compare") }[p.kind] : { same: _("Same concept"), close: _("Close match"), related: _("Related") }[p.kind];
+      a.append(el("div", { className: "soft", textContent: [fit, p.note || (p.how && _`Found by: ${told(p.how)}`), p.day && (p.by ? _`Answered ${p.day} by ${p.by}` : _`Answered ${p.day}`)].filter(Boolean).join(". ") }));
+    }
+    if (owner() && (p || g)) a.firstElementChild.textContent += ", " + _`in ${viewName(owner(), view)}`;
+    if (both && !(owner() && !view)) {
+      const x = scoring().of(pick.l, pick.r);
+      a.firstElementChild.append(el("span", { id: "score", title: one() ? _("From 0 to 100: how strong the evidence is that these senses mean the same. It is not a probability.") : _("From 0 to 100: how strong the evidence is that these are the same concept. It is not a probability."), textContent: " · " + _`Score ${x.score}` }));
+      why = el("div", { className: "soft", textContent: _`Why ${x.score}: ${x.why.join("; ")}` });
+    }
+    const hint = both && !p && hintOf(pick.l, pick.r);
+    if (hint) a.append(el("div", { className: "soft", textContent: _`Already implied: ${nameOf(hint.side, hint[hint.side])} is broader, because it is the same as ${nameOf(other(hint.side), hint.via[other(hint.side)])}. There is no need to record it.` }));
+    if (both && one()) relate(a, p, button);
+    else if (both) {
+      if (free(p, "same")) a.append(button(p ? _("Same concept") : _("Match these"), "Y", () => answer("same"), { id: "same", className: p ? "" : "new" }));
+      a.append(el("div", { className: "pair" }, free(p, "close") ? button(_("Close"), "C", () => answer("close"), { title: _("Close enough to swap in some searches") }) : null, free(p, "related") ? button(_("Related"), "R", () => answer("related"), { title: _("Connected, but not the same and not broader") }) : null));
+      const pair = el("div", { className: "pair" });
+      if (!p || p.state !== "rejected") pair.append(button(_("Not the same"), "N", () => answer("different")));
+      pair.append(undoButton(button, p && p.state !== "proposed" ? () => answer("cleared") : null));
+      a.append(pair, el("div", { className: "pair" }, button(_("Left broader"), ">", () => group("narrower", "l")), button(_("Right broader"), "<", () => group("narrower", "r"))));
+    }
+    if (both || pick.l !== null || pick.r !== null) a.append(el("div", { className: "soft", textContent: _("To choose several: Shift-click, or Shift and an arrow key, then Space") }));
+  }
+  if (!$("undo") && undone.length) a.append(undoButton(button, null));
+  if (both && owner() && !itself && kind === "pair") a.append(...elsewhere());
+  a.append(...[next, el("div", { id: "error", role: "alert" }), why].filter(Boolean));
+  drawOdd();
+}
+/* The scores of the two lists on the screen, with the matches as they are now. */
+let scored = null, from = [], scores = null, again = false;
+function scoring() {
+  if (!scored || from[0] !== terms("l") || from[1] !== terms("r")) {
+    from = [terms("l"), terms("r")];
+    // Senses of one project are compared by translation. Headwords that look alike are only homographs.
+    const senses = one() && Object.fromEntries(Object.entries(terms("l")).map(([i, t]) => [i, Object.assign({}, t, { n: t.gloss || "", q: P.meanings(t.gloss) })]));
+    scored = senses ? C.scorer(senses, senses, true) : C.scorer(...from);
+  }
+  return scores || (scores = scored.using(links));
+}
+function goNext() {
+  const at = new Map(order.l.map((x, n) => [x.id, n])), memo = new Map(), how = $("turn").value;
+  const scoreOf = (p) => { const k = p.l + "\n" + p.r; if (!memo.has(k)) memo.set(k, scoring().of(p.l, p.r).score); return memo.get(k); };
+  const here = !again && pick.l !== null && (how === "list" || (pick.r !== null && linkOf(pick.l, pick.r))) ? { l: pick.l, r: pick.r === null ? "" : pick.r } : null;
+  const to = C.nextToReview(links.filter((p) => p.state === "proposed" && (!one() || at.get(p.l) < at.get(p.r))), how, here, (l) => at.get(l), scoreOf);
+  again = false;
+  if (!to) return desk();
+  if (!rows.l.some((x) => x.id === to.l) || !rows.r.some((x) => x.id === to.r)) { show = "all"; $("fl").value = $("fr").value = ""; hiding(false); narrowing(false); covering(false); refilter(); legend(); }
+  if (to.group) takeGroup(to); else { pick = { l: to.l, r: to.r }; more = { l: [], r: [] }; }
+  reveal();
+}
+/* Whether an answer would change anything for this pair. */
+const free = (p, kind) => !p || p.state === "proposed" || p.state === "rejected" || p.kind !== kind || !!p.rel;
+const answer = (decision) => save(() => P.answer(here(), [V.l, pick.l], [V.r, pick.r], decision), decision !== "cleared");
+/* What a FLEx relation says of the two senses. In FLEx the first sense shows the relation's name before the others: under a
+   whole it says "Part". So the first is what the reverse name says, and the second is what the name says. */
+function relationText(r, first) {
+  const shape = X.shapeOf(r.kind), l = first === "l";
+  if (!X.ordered(r.kind)) return r.name;
+  if (shape === "row") return l ? _`${r.name}: left, then right` : _`${r.name}: right, then left`;
+  if (shape === "oneway") return l ? _`${r.name}: left points to right` : _`${r.name}: right points to left`;
+  const back = r.reverse || "other";
+  return l ? _`${r.name}: right is the ${r.name}, left is the ${back}` : _`${r.name}: left is the ${r.name}, right is the ${back}`;
+}
+/* The answers for two senses of one FLEx project: its own lexical relations. */
+function relate(a, p, button) {
+  const answered = p && p.state !== "proposed" && p.state !== "rejected", U = X.USUAL, all = relations(), named = (u) => (all.find((r) => r.id === u.id) || u).name;
+  if (free(p, "same")) a.append(button(named(U.same), "Y", () => answer("same"), { id: "same", className: p ? "" : "new" }));
+  const list = el("select", { id: "relation", ariaLabel: _("Lexical relation") }, el("option", { value: "", textContent: _("Other relation…") }), ...all.filter((r) => !Object.values(U).some((u) => u.id === r.id)).flatMap((r) => (X.ordered(r.kind) ? ["l", "r"] : ["l"]).map((s) => el("option", { value: s + r.id, textContent: relationText(r, s) + (X.levelOf(r.kind) === "entry" ? " " + _("(entries)") : "") }))), el("option", { value: "new", textContent: _("Define a new relation…") }));
+  const now = p && p.rel && (X.ordered((relationOf(p) || { kind: 0 }).kind) ? (p.rel.first[1] === pick.l ? "l" : "r") : "l") + p.rel.id;
+  if (now) list.value = now;
+  list.onchange = () => { const v = list.value; if (v === "new") { list.value = now || ""; define(); } else if (v) save(() => P.answer(here(), [V.l, pick.l], [V.r, pick.r], "related", { id: v.slice(1), first: [V.l, pick[v[0]]] }), true); };
+  const pair = el("div", { className: "pair" });
+  const rest = el("div", { className: "pair" });
+  if (free(p, "related")) rest.append(button(named(U.related), "R", () => answer("related"), { title: _("Related in a way that no other relation covers") }));
+  if (!p || p.state !== "rejected") pair.append(button(_("Not linked"), "N", () => answer("different")));
+  pair.append(undoButton(button, p && p.state !== "proposed" ? () => answer("cleared") : null));
+  rest.append(list);
+  a.append(pair, el("div", { className: "pair" }, button(_("Left broader"), ">", () => group("narrower", "l"), { title: _`FLEx relation: ${named(U.broader)}` }), button(_("Right broader"), "<", () => group("narrower", "r"), { title: _`FLEx relation: ${named(U.broader)}` })),
+    rest);
+  if (answered && p.kind === "same") a.append(el("div", { className: "soft", textContent: _`FLEx relation: ${named(U.same)}` }));
+}
+/* A lexical relation of the user's own. It goes into FLEx's list of them when a link uses it. */
+function define() {
+  const text = (id, hint) => el("input", { id, placeholder: hint, maxLength: 80 }), name = text("rname", _("Such as: Male")), abbr = text("rabbr", _("Such as: m")), reverse = text("rback", _("Such as: Female")), reverseAbbr = text("rbackabbr", _("Such as: f")), said = el("p", { role: "alert" });
+  const kind = el("select", { id: "rkind" }, ...[[0, _("Set of senses, one name, as in Synonyms")], [1, _("Pair of senses, one name, as in Antonym")], [2, _("Pair of senses, two names")], [3, _("Tree of senses, two names, as in Part and Whole")], [4, _("Senses in order, one name, as in Calendar")], [15, _("One way: the other sense does not point back")]].map(([value, textContent]) => el("option", { value, textContent })));
+  const label = (t, f) => el("label", { textContent: t, htmlFor: f.id }), back = [label(_("Reverse name"), reverse), reverse, label(_("Its abbreviation"), reverseAbbr), reverseAbbr];
+  const turn = () => { for (const x of back) x.hidden = !["2", "3"].includes(kind.value); }; kind.onchange = turn; turn();
+  const make = () => {
+    const two = ["2", "3"].includes(kind.value), n = name.value.trim(), b = two ? reverse.value.trim() : "";
+    if (!n || (two && !b)) { said.textContent = two ? _("Give both names.") : _("Give a name."); return; }
+    if (relations().some((r) => [r.name, r.reverse].some((x) => x && [n, b].some((y) => y.toLowerCase() === x.toLowerCase())))) { said.textContent = _("The project already has a relation with that name."); return; }
+    const v = project.vocabularies[V.l]; v.relations = [...(v.relations || []), { id: X.guid(), name: n, abbr: abbr.value.trim(), reverse: b, reverseAbbr: two ? reverseAbbr.value.trim() : "", kind: Number(kind.value) }];
+    keep(); shut(); desk(); $("relation").focus();
+  };
+  dialog(_("Define a new relation"), el("p", { textContent: _("It joins the choices here. When you save a FLEx backup with a link that uses it, it is added to the project's Lexical Relations list.") }),
+    el("div", { className: "fields" }, label(_("Kind"), kind), kind, label(_("Name"), name), name, label(_("Abbreviation"), abbr), abbr, ...back), el("p", { className: "soft", textContent: _("FLEx calls the kind a “reference set type”.") }), said,
+    el("div", { className: "end" }, el("button", { textContent: _("Cancel"), onclick: shut }), el("button", { className: "main", textContent: _("Add the relation"), onclick: make })));
+}
+function group(relation, whole) {
+  const g = theGroup() || broaderThanEach();
+  // One term under several is one answer for each broader term.
+  const eachWay = (one, several) => several.map((x) => ({ whole: x, parts: [one], relation: relation === "under" ? "narrower" : relation }));
+  const keep = (list, forward) => save(() => { for (const x of [].concat(list)) P.group(here(), x.whole, x.parts, x.relation); }, forward);
+  if (g && g.relation === "under") return keep(eachWay(g.whole, g.parts), false);
+  if (g) return keep({ whole: g.whole, parts: g.parts, relation }, g.state === "proposed");
+  const one = whole || (chosen("l").length === 1 ? "l" : "r"), o = other(one);
+  if (relation === "under") return keep(eachWay([V[one], pick[one]], split().parts.map((x) => [V[o], x])), true);
+  keep({ whole: [V[one], pick[one]], parts: (relation === "narrower" ? split(one).parts : chosen(o)).map((x) => [V[o], x]), relation }, true);
+}
+/* The matches before each answer since the lists were opened, so that the last answers can be taken back one by one. */
+let undone = [];
+const lastHere = () => { const x = undone[undone.length - 1]; return x && x.view === view && JSON.stringify([x.pick, x.more]) === JSON.stringify([pick, more]); };
+/* Undo for the pair on the screen, given how to clear it, or else for the last answer, which it goes back to. */
+function undoButton(button, clear) {
+  const last = !clear || lastHere();
+  return button(clear ? _("Undo") : _("Undo last"), "U", last ? undoLast : clear, { id: "undo", disabled: last && !undone.length, title: clear ? _("Take back the answer for these terms") : _("Take back the last answer you gave, and go back to it") });
+}
+function undoLast() {
+  const x = undone.pop(); if (!x) return;
+  view = x.view; P.takeBack(here(), x.was); pick = x.pick; more = x.more;
+  Object.assign(data, P.view(here())); keep(); relink();
+  if (["l", "r"].some((s) => !order[s].some((y) => y.id === pick[s]))) reorder();
+  refilter(); legend(); reveal();
+}
+function save(change, forward) {
+  if (pick.l === null || pick.r === null) return;
+  const was = linkOf(pick.l, pick.r), g = theGroup(), onward = forward && ((g && g.state === "proposed") || (C.shape(chosen("l"), chosen("r")) === "pair" && was && was.state === "proposed"));
+  let wrong = "";
+  const before = { view, pick: { ...pick }, more: { l: [...more.l], r: [...more.r] }, was: P.snapshot(here()) };
+  try { change(); undone = [...undone, before].slice(-50); } catch (e) { wrong = e.message; }
+  Object.assign(data, P.view(here())); keep(); relink();
+  if (onward && !wrong) { const l = box.l.scrollTop; refilter(); legend(); driver = null; box.l.scrollTop = l; goNext(); }
+  else { refilter(); legend(); redraw(); desk(); }
+  if (wrong) $("error").textContent = wrong;
+}
+function begin() {
+  undone = []; document.body.classList.toggle("flex", Object.keys(project.vocabularies).some(isFlex));
+  pick = { l: null, r: null }; more = { l: [], r: [] };
+  scored = scores = null; titles = Object.fromEntries(Object.entries(project.vocabularies).map(([v, x]) => [v, x.name]));
+  data = Object.assign({ terms: Object.fromEntries(Object.entries(project.vocabularies).map(([v, x]) => [v, x.terms])), pairs: [], groups: [], looked: [] });
+  const all = Object.keys(data.terms), ready = all.length > 1 || all.some(isFlex);
+  $("welcome").hidden = ready; document.querySelector("main").hidden = $("desk").hidden = !ready;
+  for (const id of ["pairings", "arrange", "show", "hide", "under", "cover", "key", "versions"]) $(id).hidden = !ready;
+  $("order").parentElement.hidden = !ready; $("save").disabled = !all.length;
+  if (!ready) { by = null; $("views").hidden = true; return welcome(); }
+  if (all.length === 1) V.l = V.r = all[0];
+  if (!data.terms[V.l]) V.l = all.find((v) => v !== V.r); if (!data.terms[V.r] || (one() && !isFlex(V.l))) V.r = all.find((v) => v !== V.l);
+  for (const s of ["l", "r"]) $("v" + s).replaceChildren(...Object.keys(data.terms).map((v) => el("option", { value: v, textContent: titles[v], selected: v === V[s] })));
+  $("left").setAttribute("aria-label", _`Left: ${titles[V.l]}`); $("right").setAttribute("aria-label", _`Right: ${titles[V.r]}`);
+  $("fl").value = $("fr").value = "";
+  // Two lists that were not on the screen before begin with the view that has the proposals.
+  const pairNow = [V.l, V.r].sort().join("\n"), f = owner();
+  if (!f || !viewsOf(f).includes(view)) view = "";
+  if (pairNow !== pairWas) view = f && !one() ? glossOf(f) : "";
+  pairWas = pairNow;
+  Object.assign(data, P.view(here()));
+  relink(); reorder(); refilter(); legend(); driver = null; box.l.scrollTop = box.r.scrollTop = 0; redraw(); desk();
+}
+function hiding(on) { hide = on; $("hide").setAttribute("aria-pressed", on); }
+$("hide").onclick = () => { hiding(!hide); refilter(); reveal(); };
+function narrowing(on) { under = on; $("under").setAttribute("aria-pressed", on); }
+$("under").onclick = () => { narrowing(!under); refilter(); reveal(); };
+function vocabulary(s, v) { if (v === V[other(s)] && !isFlex(v)) V[other(s)] = V[s]; V[s] = v; begin(); }
+
+$("vl").onchange = (e) => vocabulary("l", e.target.value);
+$("vr").onchange = (e) => vocabulary("r", e.target.value);
+$("swap").onclick = () => { [V.l, V.r] = [V.r, V.l]; begin(); };
+$("turn").onchange = () => { again = true; };
+$("order").onchange = () => { reorder(); refilter(); reveal(); };
+for (const id of ["fl", "fr"]) $(id).oninput = () => { refilter(); redraw(); };
+for (const s of ["l", "r"]) {
+  for (const by of ["wheel", "pointerdown", "touchstart"]) box[s].addEventListener(by, () => { driver = s; }, { passive: true });
+  box[s].addEventListener("scroll", () => scrolled(s), { passive: true });
+  box[s].addEventListener("keydown", (e) => {
+    const size = rows[s].length, n = spotOf(s), page = Math.max(1, Math.floor(box[s].clientHeight / H) - 1);
+    if (!size || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === " ") { e.preventDefault(); if (n >= 0) add(s, rows[s][n].id); return; }
+    const to = { ArrowDown: n + 1, ArrowUp: n - 1, PageDown: n + page, PageUp: n - page, Home: 0, End: size - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const at = Math.min(size - 1, Math.max(0, to)), id = rows[s][at].id, top = at * H;
+    if (e.shiftKey) { spot[s] = id; redraw(); } else choose(s, id);  // with Shift it only moves, and Space then adds the term
+    if (top < box[s].scrollTop || top + H > box[s].scrollTop + box[s].clientHeight) box[s].scrollTop = top - box[s].clientHeight / 2;
+  });
+}
+$("lines").addEventListener("click", (e) => { const n = e.target.dataset && e.target.dataset.n; if (n !== undefined) { const p = links[n]; if (p.group) takeGroup(p); else { pick = { l: p.l, r: p.r }; more = { l: [], r: [] }; } reveal(); } });
+$("lines").addEventListener("wheel", (e) => { driver = "l"; box.l.scrollTop += e.deltaY; }, { passive: true });
+/* ---- Languages ---- */
+/* MatcherTongues has the text of each .po file in the locale folder, and that of the template with no translations. */
+const TONGUES = new Map(), fixed = [];
+/* The parts of the page that are written in the HTML: their English is kept, to translate from each time. */
+function learn() {
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, (n) => (/^(SCRIPT|DIALOG)$/.test(n.nodeName) || (n.nodeType === 1 && n.hasAttribute("lang")) || n.id === "built" ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (n.nodeType === 3) { if (/[a-z]{2}/i.test(n.data)) { const [, a, text, b] = /^(\s*)([^]*?)(\s*)$/.exec(n.data); fixed.push(() => { n.data = a + _(text) + b; }); } } else for (const k of ["title", "aria-label", "placeholder"]) if (n.hasAttribute(k)) { const text = n.getAttribute(k); fixed.push(() => n.setAttribute(k, _(text))); }
+  }
+}
+function speak(code) {
+  const text = TONGUES.get(code);
+  I.use(text || null); document.documentElement.lang = I.locale();
+  for (const f of fixed) f();
+  $("built").textContent = `${VERSION}, ${new Date(BUILT + "T00:00:00Z").toLocaleDateString(I.locale(), { dateStyle: "long", timeZone: "UTC" })}`;
+  $("language").replaceChildren(...["en", ...TONGUES.keys()].map((c) => el("option", { value: c, lang: c, textContent: I.inTongue(c), selected: c === (text ? code : "en") })));
+  lettering(letters);
+}
+/* A change of language keeps the terms that are selected. The steps back are kept too. */
+function respeak(code) {
+  speak(code);
+  try { localStorage.setItem("language", code); } catch { /* then it lasts until the page is closed */ }
+  const was = { pick, more, undone, fl: $("fl").value, fr: $("fr").value, show };
+  if (project) { begin(); if (!$("welcome").hidden) return; pick = was.pick; more = was.more; undone = was.undone; show = was.show; $("fl").value = was.fl; $("fr").value = was.fr; refilter(); legend(); reveal(); keep(); }
+}
+/* A translation that a visitor opens is kept in this browser and comes before the one built in. */
+function addTongue(text) {
+  const po = I.readPo(text), had = I.locale();
+  try { I.use(po); } catch (e) { I.use(TONGUES.get(had) || null); throw e; }
+  const code = I.locale(), done = po.entries.filter((x) => !x.fuzzy && x.to.some(Boolean)).length;
+  if (code !== "en") TONGUES.set(code, text); else throw new Error(_("English is the language the page is written in, so it needs no translation."));
+  try { localStorage.setItem("translations", JSON.stringify(Object.assign(JSON.parse(localStorage.getItem("translations") || "{}"), { [code]: text }))); } catch { /* then it lasts until the page is closed */ }
+  respeak(code);
+  return _`Translation: ${I.inTongue(code)}, ${done.toLocaleString(I.locale())} of ${po.entries.length.toLocaleString(I.locale())} texts.`;
+}
+function firstTongue() {
+  for (const [code, text] of Object.entries(MatcherTongues.files)) TONGUES.set(code, text);
+  let wish = "";
+  try { for (const [code, text] of Object.entries(JSON.parse(localStorage.getItem("translations") || "{}"))) { I.readPo(text); TONGUES.set(code, text); } wish = localStorage.getItem("language") || ""; } catch { /* nothing kept, or not readable */ }
+  const has = (c) => (c === "en" || TONGUES.has(c) ? c : ""), found = has(wish) || (navigator.languages || []).map((c) => has(c) || has(c.split("-")[0])).find(Boolean) || "en";
+  try { speak(found); } catch { TONGUES.delete(found); speak("en"); }
+}
+$("language").onchange = (e) => respeak(e.target.value);
+
+/* ---- For keyboards and screen readers ---- */
+/* The term each list's keyboard cursor is on. It is the selected one unless Shift and an arrow key moved it. */
+const spot = { l: null, r: null };
+function spotOf(s) { const n = spot[s] === null ? -1 : rows[s].findIndex((x) => x.id === spot[s]); return n >= 0 ? n : rows[s].findIndex((x) => x.id === pick[s]); }
+/* Parts of the page are built again after each answer. If the button in use goes with them, its successor gets the focus. */
+let used = null;
+const labelOf = (b) => b.id || b.textContent.replace(/[\d\s,|]+/g, " ").trim(), AREAS = ["views", "show", "answer", "odd", "cl", "cr", "box"].map($).filter(Boolean);
+document.addEventListener("focusin", (e) => { const area = AREAS.find((x) => x !== e.target && x.contains(e.target)); used = area ? { area, target: e.target, label: labelOf(e.target) } : null; });
+const refocus = new MutationObserver(() => {
+  if (!used || used.target.isConnected || (document.activeElement && document.activeElement !== document.body && document.activeElement !== $("box"))) return;
+  const { area, label } = used; used = null;
+  if (area === $("box") && !area.open) return;
+  const live = [...area.querySelectorAll("button")].filter((b) => !b.disabled), next = live.find((b) => labelOf(b) === label) || (area === $("box") ? $("boxname") : area.id === "answer" ? $("next") && !$("next").disabled && $("next") : null) || live[0] || box.l;
+  if (next.id === "boxname") next.tabIndex = -1;
+  next.focus({ preventScroll: true });
+});
+for (const x of AREAS) refocus.observe(x, { childList: true, subtree: true });
+/* Letter keys can be turned off, because dictation and some screen readers send letters by accident. */
+let letters = true;
+function lettering(on) { letters = on; document.body.classList.toggle("quiet", !on); $("letters").textContent = on ? _("Turn off letter keys") : _("Turn on letter keys"); }
+try { lettering(localStorage.getItem("letter-keys") !== "off"); } catch { lettering(true); }
+$("letters").onclick = () => { lettering(!letters); try { localStorage.setItem("letter-keys", letters ? "on" : "off"); } catch { /* then it lasts until the page is closed */ } };
+learn(); firstTongue();
+document.addEventListener("keydown", (e) => {
+  if (!letters || $("box").open || !by || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), p = pick.l !== null && pick.r !== null ? linkOf(pick.l, pick.r) : undefined;
+  const kind = C.shape(chosen("l"), chosen("r")), g = theGroup() || broaderThanEach();
+  if (k === "u") { const b = $("undo"); if (b && !b.disabled) b.click(); }
+  else if (g) { const asks = g.state === "proposed" || g.state === "rejected"; if (k === "y" && asks) group(g.relation); else if (k === "n" && g.state === "proposed") group("different"); else if (k === "j") goNext(); }
+  else if (kind === "group") { if (one() && (k === "e" || k === "b")) return; if (k === (chosen("l").length === 1 ? ">" : "<")) group("narrower"); else if (k === "<" || k === ">") group("under"); else if (k === "e") group("either"); else if (k === "b") group("both"); else if (k === "j") goNext(); }
+  else if (kind === "pair" && k === "y" && free(p, "same")) answer("same");
+  else if (kind === "pair" && k === "c" && !one() && free(p, "close")) answer("close");
+  else if (kind === "pair" && k === "r" && free(p, "related")) answer("related");
+  else if (kind === "pair" && k === "n" && (!p || p.state !== "rejected")) answer("different");
+  else if (kind === "pair" && k === ">") group("narrower", "l");
+  else if (kind === "pair" && k === "<") group("narrower", "r");
+  else if (k === "j") goNext();
+});
+addEventListener("resize", redraw);
+/* ---- Keeping the work in this browser. Nothing is ever sent anywhere. ---- */
+const STORE = "vocabulary-matcher";
+const kept = new Map(), BACKUP = "backup\n";  // the FLEx files that lists came from, as they were opened, for saving a new copy
+let store = null, unshelved = false, stamp = 0, timer = 0, stale = false;
+/* What the page says about where the work is, at the top and in the footer. Both are written here, so that they always agree, and both open the same explanation. */
+const SAVED = N_("Saved only in this browser"), WORK = N_("Your work is only saved in this browser."), UNSAVED = N_("Not saved in this browser. Use Save, Whole project.");
+let state = ["", false];
+function status(text, bad) {
+  state = [text, bad];
+  $("saved").textContent = _(text); $("saved").hidden = !text; $("kept").className = bad ? "bad" : "";
+  $("where").textContent = _(bad ? text : WORK);
+}
+fixed.push(() => status(...state));
+$("saved").onclick = $("where").onclick = () => dialog(_("Where your work is saved"),
+  ...(state[1] ? [el("p", { className: "bad", textContent: _(state[0]) })] : []),
+  el("p", {}, el("b", { textContent: _("Your work is saved only in the browser you are using—on this computer—until you save a file.") }), " " + _("That covers your lists, matches, answers, versions, and any FLEx backup you opened. You can close the page and carry on later. Nothing is sent anywhere.")),
+  el("p", { textContent: _("This may be the only copy of your work, and a browser is not a permanent place for it:") }),
+  el("ul", {}, ...[[_("It can be erased."), _("Clearing the browser's site data deletes it, and Safari may delete it after about a week without a visit. Work done in a private window is lost when you close the window.")],
+    [_("It doesn't follow you."), _("Work done in one browser does not appear in another, or on another computer.")],
+    [_("It belongs to one web address."), _("A copy of this page at another address does not have it.")],
+    [_("Your files aren't updated."), _("Your answers are not in your FLEx project, or in any other file, until you save one.")]].map(([a, b]) => el("li", {}, el("b", { textContent: a }), " " + b))),
+  el("p", {}, el("b", { textContent: _("To keep your work safe,") }), " " + _("save the whole project often. Keep the source file in a secure, backed-up location. Open derivative files here to continue your work, or to transfer your work to another browser or computer. Keep the source FLEx backup file as well: work done in the browser is not saved to the original FLEx project, thus the work is not in the source file.")),
+  el("div", { className: "end" }, el("button", { textContent: _("Close"), onclick: shut }), Object.keys(titles).length ? el("button", { className: "main", textContent: _("Save the whole project"), onclick: () => saving("project") }) : null));
+const wait = (request) => new Promise((yes, no) => { request.onsuccess = () => yes(request.result); request.onerror = () => no(request.error); });
+/* Keeps the FLEx file a list came from, or with no file forgets it. It has its own record, so if it does not fit, the answers are still kept. */
+function shelve(v, file) {
+  if (file) kept.set(v, file); else kept.delete(v);
+  if (!store || stale) return;
+  const t = store.transaction("work", "readwrite"), shelf = t.objectStore("work");
+  if (file) shelf.put({ name: file.name, bytes: file.bytes }, BACKUP + v); else shelf.delete(BACKUP + v);
+  if (file) { t.oncomplete = () => { unshelved = false; }; t.onerror = t.onabort = () => { unshelved = true; keep(); }; }
+}
+/* Brings the kept files back, and forgets any whose list is gone. */
+async function unshelve() {
+  const shelf = store.transaction("work").objectStore("work"), [keys, all] = await Promise.all([wait(shelf.getAllKeys()), wait(shelf.getAll())]);
+  keys.forEach((k, n) => { if (!String(k).startsWith(BACKUP)) return; const v = k.slice(BACKUP.length); if (kept.has(v)) return; if (project.vocabularies[v]) kept.set(v, all[n]); else shelve(v, null); });
+}
+async function recall() {
+  const request = indexedDB.open(STORE, 1);
+  request.onupgradeneeded = () => request.result.createObjectStore("work");
+  store = await wait(request);
+  for (const [v, file] of kept) shelve(v, file);  // opened before the store was ready
+  const had = await wait(store.transaction("work").objectStore("work").get("project"));
+  if (!had || Object.keys(project.vocabularies).length) return;
+  stamp = had.stamp; project = P.open(had.project); [V.l, V.r, view] = had.sides || ["", ""]; if (view === undefined) view = ""; else pairWas = [V.l, V.r].sort().join("\n");
+  await unshelve().catch(() => {});  // without them, the page asks for the backup again
+}
+function keep() { clearTimeout(timer); status(N_("Saving…")); timer = setTimeout(write, 250); }
+function write() {
+  clearTimeout(timer); timer = 0;
+  if (stale) return;
+  if (!store) return status(UNSAVED, true);
+  const t = store.transaction("work", "readwrite"), shelf = t.objectStore("work"), old = shelf.get("project");
+  old.onsuccess = () => {
+    if (old.result && old.result.stamp !== stamp) { stale = true; return; }  // another tab has saved since
+    shelf.put({ stamp: (stamp = Math.random()), project, sides: [V.l, V.r, view] }, "project");
+  };
+  t.oncomplete = () => (stale ? status(N_("Changed in another tab. Reload this page to go on."), true) : unshelved ? status(N_("Your work is only saved in this browser, but not the FLEx backup: no room."), true) : status(SAVED));
+  t.onerror = t.onabort = () => status(N_("This browser is out of room. Use Save, Whole project."), true);
+}
+addEventListener("pagehide", () => { if (timer) write(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && timer) write(); });
+
+/* ---- Opening files ---- */
+function dialog(title, ...kids) { $("box").replaceChildren(el("h2", { id: "boxname", textContent: title }), ...kids); if (!$("box").open) $("box").showModal(); $("box").scrollTop = 0; }
+const shut = () => $("box").close(), closer = (text) => el("div", { className: "end" }, el("button", { className: text ? "main" : "", textContent: text || _("Close"), onclick: shut }));  // blue only when it is the one thing to do
+/* ---- Versions: named copies of all the matches ---- */
+function versions(said) {
+  const list = P.versions(project), change = (f, text) => { f(); keep(); versions(text); };
+  const name = el("input", { placeholder: _("Such as: Before the second review"), ariaLabel: _("A name for this version"), maxLength: 120 }), keepIt = el("button", { className: "main", textContent: _("Save a version"), onclick: () => change(() => P.saveVersion(project, name.value), _("Saved.")) });
+  name.onkeydown = (e) => { if (e.key === "Enter") keepIt.click(); };
+  dialog(_("Versions"), el("p", { textContent: _("A version is a copy of all your matches and answers, but not of the lists of terms, as they are now. Going back to one saves what you have first, so that you can undo it.") }),
+    el("div", { className: "one" }, name, keepIt), said ? el("p", { role: "status", textContent: said }) : null,
+    ...(list.length ? list.map((v) => el("div", { className: "one version" }, el("div", {}, el("b", { textContent: v.name }), el("br"),
+      el("small", { textContent: _`${new Date(v.time).toLocaleString(I.locale(), { dateStyle: "medium", timeStyle: "short" })} · ${many(v.answers, "answer")}, ${v.proposals} not reviewed · ${v.differs ? _`${v.differs} different from now` : _("the same as now")}` })),
+      el("button", { textContent: _("Go back to this"), disabled: !v.differs, onclick: () => goBack(v) }),
+      el("button", { textContent: _("Delete"), ariaLabel: _`Delete ${v.name}`, onclick: () => { if (confirm(_`Delete the version “${v.name}”?`)) change(() => P.removeVersion(project, v.id), _("Deleted.")); } }))) : [el("p", { className: "soft", textContent: _("None yet.") })]),
+    el("p", { className: "soft", textContent: _("Versions are kept in this browser and in a whole-project file.") }), closer());
+}
+function goBack(v) {
+  const got = P.restoreVersion(project, v.id);
+  begin(); keep();
+  versions(_`You are back at “${v.name}”.` + (got.kept ? " " + _`What you had is saved as the newest version.` : "") + (got.missing ? " " + _`${got.missing} of its matches could not come back, because their terms are no longer here.` : ""));
+}
+$("versions").onclick = () => versions();
+const licenses = () => [el("pre", { textContent: LICENSE }), el("h3", { textContent: _("The Charis font") }), el("p", { textContent: _("Words from FLEx are shown in Charis 7.000 by SIL Global, which has its own license.") }), el("pre", { textContent: OFL })];
+$("license").onclick = () => dialog(_("MIT License"), ...licenses(), closer());
+/* Asks which languages to take from a FLEx project. Gives [headword, translation], or null if the person changes their mind. */
+function languages(name, flex) {
+  return new Promise((done) => {
+    const all = flex.senses.length, choice = (id, list) => el("select", { id }, ...list.map(({ ws, count }) => el("option", { value: ws, textContent: ((name) => (count === all ? _`${name}: all senses` : _`${name}: ${count.toLocaleString(I.locale())} of ${all.toLocaleString(I.locale())} senses`))(ws === flex.headwords[0].ws ? X.suggested(flex, ws) : X.called(ws, flex.names, I.locale())) })));
+    const head = choice("fwhead", flex.headwords), had = Object.values(project.vocabularies).find((v) => v.source === "FLEx" && v.name === X.list(flex, head.value, "en").vocabularies[0].name);
+    // Those used before are ticked, or else those that at least one sense in ten has. The first is always one that most senses have.
+    const told = flex.translations.length ? flex.translations : [{ ws: "en", count: 0 }], most = Math.max(...told.map((x) => x.count)), before = had && (had.glosses || []).length ? had.glosses : null;
+    const boxes = [...told].sort((a, b) => (before ? before.indexOf(b.ws) === 0 : 0) - (before ? before.indexOf(a.ws) === 0 : 0)).map(({ ws, count }) => ({ ws, box: el("input", { type: "checkbox", id: "gloss-" + ws, checked: before ? before.includes(ws) : count === most || count >= all / 10 }), text: _`${X.called(ws, flex.names, I.locale())}: ${count.toLocaleString(I.locale())} of ${all.toLocaleString(I.locale())} senses` }));
+    const picked = () => boxes.filter((x) => x.box.checked).map((x) => x.ws), other = el("div", { className: "ticks", role: "group", ariaLabel: _("Gloss languages") }, ...boxes.map((x) => el("label", { htmlFor: x.box.id }, x.box, " " + x.text))), go = el("button", { className: "main", textContent: _("Open the list"), onclick: () => { answer = [head.value, picked(), called.value.trim()]; shut(); } }), show = el("ul", { className: "tries" });
+    const label = (text, f) => el("label", { textContent: text, htmlFor: f.id }), called = el("input", { id: "fwname", value: (had && (had.languages || {})[head.value]) || X.suggested(flex, head.value), maxLength: 80 });
+    const sample = () => { const langs = picked(); go.disabled = !langs.length; const said = (x) => langs.map((ws) => (x.glosses[ws] || {}).gloss).filter(Boolean), t = Object.values(X.list(flex, head.value, langs.length ? langs : ["en"]).vocabularies[0].terms); show.replaceChildren(...[...t].sort((a, b) => said(b).length - said(a).length).slice(0, 5).map((x) => el("li", {}, x.n, el("span", { className: "soft", textContent: said(x).length ? " " + said(x).map((g) => `‘${g}’`).join(" ") : " " + _("(no gloss)") })))); };
+    for (const x of boxes) x.box.onchange = sample; head.onchange = () => { called.value = X.suggested(flex, head.value); sample(); }; sample();
+    let answer = null;
+    const settle = () => { $("box").removeEventListener("close", settle); done(answer); };
+    dialog(_("Choose the languages"), el("p", { textContent: _`${name} is a FLEx project with ${many(all, "sense")}. Each sense becomes a term, shown by its headword and gloss. Each gloss language you tick gets its own links.` }),
+      el("div", { className: "fields" }, label(_("Headword"), head), head, label(_("Call that language"), called), called, el("span", { textContent: _("Gloss languages") }), other), el("p", { className: "soft", textContent: _("The first few will look like this:") }), show,
+      el("div", { className: "end" }, el("button", { textContent: _("Cancel"), onclick: shut }), go));
+    $("box").addEventListener("close", settle);
+  });
+}
+async function take(files) {
+  const report = [], fresh = [];
+  status(N_("Reading…"));
+  for (const f of files) {
+    const lines = [];
+    try {
+      if (/\.pot?$/i.test(f.name)) { lines.push(addTongue(await f.text())); report.push([f.name, lines]); continue; }
+      const bytes = f.example || new Uint8Array(await f.arrayBuffer()), flex = await X.open(f.name, bytes);
+      const tongues = flex && (f.tongues || await languages(f.name, flex));
+      if (flex && !tongues) { report.push([f.name, [_("Not opened.")]]); continue; }
+      const spoken = flex && (tongues[2] || X.suggested(flex, tongues[0])), got = flex ? X.list(flex, tongues[0], tongues[1], spoken) : F.read(f.name, bytes, "en");
+      if (flex) lines.push(_`Headwords in ${spoken}, glosses in ${[].concat(tongues[1]).map((ws) => X.called(ws, flex.names, I.locale())).join(", ")}.`);
+      if (got.project) {
+        if (Object.keys(project.vocabularies).length && !confirm(_`${f.name} is a whole project. Replace what is open now?`)) { report.push([f.name, [_("Not opened.")]]); continue; }
+        for (const v of [...kept.keys()]) shelve(v, null);
+        project = got.project; V.l = V.r = ""; fresh.length = 0;
+        lines.push(_`A project with ${many(Object.keys(project.vocabularies).length, "list")} and ${many(P.everyMatch(project, { proposals: true }).length, "match", "matches")}.`);
+      } else {
+        lines.push(_`Read as ${_(got.format)}.`);
+        for (const v of got.vocabularies) { const k = P.addVocabulary(project, v); if (!fresh.includes(k)) fresh.push(k); lines.push(_`List: ${v.name}, ${many(Object.keys(v.terms).length, "term")}.`); if (flex) { shelve(k, { name: f.name, bytes }); const n = P.addKnown(project, k, got.known); if (n) lines.push(_`${many(n, "link")} between senses already in the project.`); } }
+        const settled = P.settle(project), n = P.addMatches(project, got.matches);
+        if (n.added) lines.push(_`${many(n.added, "match", "matches")} added.`);
+        if (settled) lines.push(_`${many(settled, "match", "matches")} from an earlier file found their terms.`);
+        if (n.known) lines.push(_`${many(n.known, "match was", "matches were")} already here.`);
+        if (n.waiting) lines.push(_`${many(n.waiting, "match", "matches")} will wait until a list with their terms is opened.`);
+        if (n.within) lines.push(_`${many(n.within, "match", "matches")} skipped: both terms are in the same list.`);
+      }
+      lines.push(...got.notes);
+    } catch (e) { lines.push(_`Not opened. ${e.message}`); }
+    report.push([f.name, lines]);
+  }
+  if (fresh.length === 1 && isFlex(fresh[0]) && Object.keys(project.vocabularies).length === 1) V.l = V.r = fresh[0];
+  else if (fresh.length > 1) [V.l, V.r] = fresh; else if (fresh.length && V.l && V.l !== fresh[0]) V.r = fresh[0];
+  begin(); keep();
+  dialog(files.length === 1 ? _("Opened a file") : _("Opened files"), ...report.flatMap(([name, lines]) => [el("h3", { textContent: name }), el("ul", {}, ...lines.map((l) => el("li", { textContent: l })))]), ...nameSearch(), closer(_("Done")));
+}
+/* The button that proposes terms with the same name in the two lists shown. */
+/* Proposals compare translations, so they go in the translation's view. */
+function proposalsView() { if (owner() && view !== glossOf(owner())) { view = glossOf(owner()); Object.assign(data, P.view(here())); relink(); } }
+function nameSearch() {
+  if (!by) return [];
+  if (one()) {
+    const told = el("p", { className: "soft", textContent: _`Look for senses in ${titles[V.l]} that share a gloss in ${viewName(V.l, glossOf(V.l))}. They are proposed as synonyms in ${viewName(V.l, glossOf(V.l))} only, because the glosses say nothing about how ${viewName(V.l, "")} groups them.` });
+    return [el("h3", { textContent: _("Find links between senses") }), told, el("button", { textContent: _("Propose senses that share a gloss"), onclick: (e) => { view = glossOf(V.l); const n = P.propose(here(), V.l, V.r); begin(); keep(); told.textContent = n ? _`${many(n, "new link")} proposed. Press J on the page to review them.` : _("No new links found."); e.target.disabled = true; } })];
+  }
+  const said = el("p", { className: "soft", textContent: _`Look for terms in ${titles[V.l]} and ${titles[V.r]} that share a name. They are only proposed, and you decide.` + (owner() ? " " + _`They compare the glosses, so they are proposed for ${viewName(owner(), glossOf(owner()))} only.` : "") });
+  return [el("h3", { textContent: _("Find matches") }), said, el("button", { textContent: _("Propose terms that share a name"), onclick: (e) => { proposalsView(); const n = P.propose(here(), V.l, V.r); begin(); keep(); said.textContent = n ? _`${many(n, "new match", "new matches")} proposed. Press J on the page to review them.` : _("No new matches found."); e.target.disabled = true; } }), " ", el("button", { textContent: _("Propose likely matches by score"), title: _("Pairs that are each other's best match, with a score of 60 or more"), onclick: (e) => { proposalsView(); const n = P.proposePairs(here(), V.l, V.r, C.suggest(scoring(), links, 60), "the score"); begin(); keep(); said.textContent = n ? _`${many(n, "new match", "new matches")} proposed. Press J on the page to review them.` : _("No new matches scored 60 or more."); e.target.disabled = true; } })];
+}
+const ask = () => { $("files").value = ""; $("files").click(); };
+/* Which files can be opened. It is on the start page, and behind "Open files" once lists are open. */
+const KNOWN = () => [
+  [_("A FLEx dictionary project"), ".fwbackup, .fwdata", _("A FieldWorks Language Explorer backup. You choose the headword and gloss languages, and each sense becomes a term. Your links can be saved into a new backup for FLEx.")],
+  [_("A spreadsheet of terms or matches"), ".csv, .tsv", _("Save it from Excel, Numbers, or Google Sheets as CSV. Excel files (.xlsx) cannot be opened.")],
+  [_("A vocabulary or thesaurus"), ".ttl, .nt, .rdf, .xml, .jsonld", _("SKOS, MADS/RDF, or ISO 25964")],
+  [_("An ontology"), ".ttl, .nt, .owl, .rdf, .jsonld", "OWL"],
+  [_("Library authority records"), ".xml, .mrc", _("MARC 21 authorities, not records for books")],
+  [_("Matches between two lists"), ".sssom.tsv, .ttl, .rdf, .csv", _("SSSOM, SKOS, OWL, or the Alignment format. Open the two lists as well.")],
+  [_("Work saved from this page"), ".json", _("A whole project, with its lists and answers")],
+  [_("A translation of this page"), ".po", _("For another language. Lists and settings has the text to translate.")],
+];
+const guide = () => el("div", { className: "guide" },
+  el("h3", { textContent: _("Which files can I open?") }),
+  el("p", { textContent: _("You need two lists of terms, usually one file each. A FLEx backup (.fwbackup) is enough by itself: it can be on both sides, to link its senses to each other. The page works out the format from what is in the file.") }),
+  el("table", {}, el("thead", {}, el("tr", {}, ...[_("What you have"), _("File names end in"), _("What it can be")].map((t) => el("th", { scope: "col", textContent: t })))),
+    el("tbody", {}, ...KNOWN().map((r) => el("tr", {}, ...r.map((t) => el("td", { textContent: t })))))),
+  el("h3", { textContent: _("Making a list in a spreadsheet") }),
+  el("p", { textContent: _("The first row holds the headings. Only “name” is required. “broader” gives the id or name of the term above, and | separates several values.") }),
+  el("pre", { textContent: _("id,name,other names,broader,definition\n1,Dog,Hound | Canine,,A tame relative of the wolf\n2,Beagle,,1,A small dog that hunts by scent") }));
+const opening = () => dialog(_("Open files"), el("p", {}, el("button", { className: "main", textContent: _("Choose files"), onclick: () => { $("box").close(); ask(); } })),
+  el("p", { className: "soft", textContent: _("You can also drop files anywhere on this page. They stay on your computer.") }), guide(), closer());
+/* A button for each set of example lists. Opening one adds it to what is already open. */
+const examples = () => el("p", {}, ...MatcherExamples.flatMap(([title, files]) => [el("button", { textContent: _(title), onclick: () => take(files.map(([name, text]) => ({ name, example: new TextEncoder().encode(text) }))) }), " "]));
+function welcome() {
+  const all = Object.values(project.vocabularies), one = all[0];
+  $("welcome").replaceChildren(el("div", {},
+    el("h2", { textContent: one ? _`${one.name} is open. Now open a second list.` : _("Match the terms of two vocabularies") }),
+    el("p", { textContent: _("Open two lists of terms, see their matches as lines, and say which are right. Then save the matches in a standard format.") }),
+    el("p", {}, el("b", { textContent: _("Your files stay on your computer.") }), " ", _("They are read by this page and never sent anywhere.")),
+    el("p", {}, el("button", { className: "main", textContent: _("Open files"), onclick: ask })),
+    ...(one ? [] : [el("h3", { textContent: _("Or try an example") }), examples()]),
+    el("p", { className: "soft", textContent: _("You can also drop files anywhere on this page. Files with matches can be opened too, before or after their lists.") }),
+    guide()));
+}
+
+/* ---- Saving files ---- */
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" })), a = el("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function saving(first) {
+  const kinds = [["project", _("Whole project, to open here again")], ...(by ? [["matches", _("Matches, in a standard format")]] : []), ...(Object.keys(titles).some(isFlex) ? [["flex", _("A new FLEx backup, with my links in it")]] : []), ["list", _("One list of terms, in a standard format")]];
+  const pickFrom = (list, now) => el("select", {}, ...list.map(([value, text]) => el("option", { value, textContent: text, selected: value === now })));
+  const what = pickFrom(kinds, first === "project" ? first : by && one() ? "flex" : by ? "matches" : "project"), rest = el("div", { className: "fields", style: "margin-top:10px" }), notes = el("ul", {}), go = el("button", { className: "main", textContent: _("Save the file") });
+  const labelled = (text, field) => { const l = el("label", { textContent: text }); l.htmlFor = field.id = "f" + text.replace(/\W/g, ""); return [l, field]; };
+  const tick = (text, on) => { const c = el("input", { type: "checkbox", checked: on }); return { c, row: el("label", { className: "wide" }, c, " " + text) }; };
+  let make = null;
+  const show = (f) => { make = f; const out = f(); notes.replaceChildren(...out.notes.map((n) => el("li", { textContent: n }))); go.disabled = !!out.none; };
+  let ready = null, turnNo = 0;
+  /* The new copy is made at once, so that what it holds can be shown before it is saved. */
+  const flexible = () => {
+    const which = pickFrom(Object.keys(titles).filter(isFlex).map((v) => [v, titles[v]]), V.l), file = el("input", { type: "file", accept: ".fwbackup,.fwdata" }), info = el("p", { className: "soft wide" });
+    const again = async () => {
+      const v = which.value, src = kept.get(v), mine = ++turnNo;
+      ready = null; go.disabled = true; notes.replaceChildren();
+      info.textContent = src ? _`Made from ${src.name}, which is not changed. If you have edited the project in FLEx since then, choose a newer backup.` : _`Choose the backup of ${titles[v]} to add your links to. It is not changed.`;
+      if (!src) return;
+      let out; try { out = await X.save(src.name, src.bytes, project, v); } catch (e) { out = { notes: [e.message] }; }
+      if (mine !== turnNo) return;
+      notes.replaceChildren(...(out.bytes && !out.count ? [_("There is nothing new to add yet."), ...out.notes] : out.notes).map((n) => el("li", { textContent: n })));
+      if (out.bytes && out.count) { ready = out; go.disabled = false; }
+    };
+    which.onchange = again;
+    file.onchange = async () => { const f = file.files[0]; if (f) { shelve(which.value, { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) }); again(); } };
+    rest.replaceChildren(...labelled(_("Project"), which), ...labelled(_("Backup"), file), info, el("p", { className: "soft wide", textContent: _("Links between entries are only added. One that you undo here stays in FLEx if it was there before. To test your work, in FLEx, restore the new backup under another project name and check for new relationships.") }), el("p", { className: "soft wide", textContent: _("Links in the headwords' language use the project's relations. Links in a gloss language get relations that name it, such as Specific (English). Thus new relations added and identified by the gloss language name are intended to only indicate relationships in that language.") }));
+    again();
+  };
+  const turn = () => {
+    turnNo++; ready = null;
+    if (what.value === "flex") return flexible();
+    if (what.value === "project") {
+      rest.replaceChildren(el("p", { className: "soft wide", textContent: _("Holds every list, match, and answer. Keep a copy: a browser can clear what it stores.") }));
+      return show(() => ({ name: "vocabulary-matches.json", text: JSON.stringify(Object.assign({}, project, { saved: P.today(), version: VERSION }), null, 1), type: "application/json", notes: [] }));
+    }
+    if (what.value === "matches") {
+      const which = pickFrom([["two", one() ? _`The senses of ${titles[V.l]}` : _`${titles[V.l]} and ${titles[V.r]}`], ["all", _("Every list that is open")]]), format = pickFrom(F.MATCHES.map((f) => [f.key, _(f.name)])), also = tick(_("Include proposed matches that nobody has reviewed"), false), license = el("input", { value: project.license || "", placeholder: _("Web address, such as https://creativecommons.org/publicdomain/zero/1.0/") });
+      const fields = labelled(_("License"), license);
+      const again = () => {
+        const f = F.MATCHES.find((x) => x.key === format.value);
+        which.disabled = !!f.two; if (f.two) which.value = "two";
+        also.c.disabled = !f.proposals; for (const x of fields) x.hidden = f.key !== "sssom";
+        show(() => {
+          const between = which.value === "two" ? [V.l, V.r] : null, seenIn = between && owner() ? P.seenAs(project, owner(), view) : "", ms = (between ? P.matchesOf : P.everyMatch)(between ? here() : project, { between, proposals: f.proposals && also.c.checked }).map((m) => (seenIn ? Object.assign(m, { note: [seenIn, m.note].filter(Boolean).join(". ") }) : m));
+          const out = f.write(project, ms, { between, version: VERSION, license: license.value.trim(), title: between ? `${titles[V.l]} and ${titles[V.r]}` : "" });
+          const made = Object.keys(project.vocabularies).filter((v) => (!between || between.includes(v)) && P.madeUp(project, v)).map((v) => titles[v]), waiting = ms.filter((m) => m.state === "proposed").length;
+          return { none: !ms.length, name: `${between ? `${P.slug(titles[V.l])}-to-${P.slug(titles[V.r])}` : "matches"}.${f.ext}`, text: out.text, type: f.type, notes: [...(seenIn ? [_`Only the matches as seen in ${viewName(owner(), view)}. For another language, switch to it first.`] : []), ms.length ? (waiting ? _`${many(ms.length, "match", "matches")}, ${waiting.toLocaleString(I.locale())} of them not reviewed.` : `${many(ms.length, "match", "matches")}.`) : _("There is nothing to save yet. Only matches with an answer are saved."), ...out.notes, ...(made.length && f.key !== "csv" ? [_`${made.join(` ${_("and")} `)}: terms without web addresses. Made-up ones, starting with "urn:vocabulary-matcher:", stand in for them.`] : [])] };
+        });
+      };
+      for (const x of [which, format, also.c]) x.onchange = again;
+      license.oninput = () => { project.license = license.value.trim(); keep(); };
+      rest.replaceChildren(...labelled(_("Between"), which), ...labelled(_("Format"), format), ...fields, also.row);
+      return again();
+    }
+    const which = pickFrom(Object.keys(titles).map((v) => [v, titles[v]]), V.l), format = pickFrom(F.WORDS.map((f) => [f.key, _(f.name)])), also = tick(_("Include its confirmed matches to the other lists"), false);
+    const again = () => {
+      const f = F.WORDS.find((x) => x.key === format.value), v = which.value;
+      also.c.disabled = !f.holds;
+      show(() => {
+        const ms = f.holds && also.c.checked ? Object.keys(titles).filter((w) => w !== v).flatMap((w) => { const f = P.ownerOf(project, v, w); return P.matchesOf(f ? P.layer(project, f, glossOf(f)) : project, { between: [v, w] }); }) : [], out = f.write(project, v, ms), n = P.madeUp(project, v);
+        return { name: `${P.slug(titles[v])}.${f.ext}`, text: out.text, type: f.type, notes: [`${many(Object.keys(project.vocabularies[v].terms).length, "term")}.`, ...(f.holds && also.c.checked ? Object.keys(titles).filter(isFlex).filter((x) => P.ownerOf(project, x, v) !== null || x === v).slice(0, 1).map((x) => _`Matches with FLEx projects are those seen in ${viewName(x, glossOf(x))}.`) : []), ...out.notes, ...(n && f.key !== "csv" ? [_`${many(n, "term has", "terms have")} no web address. Made-up ones, starting with "urn:vocabulary-matcher:", stand in for them.`] : [])] };
+      });
+    };
+    for (const x of [which, format, also.c]) x.onchange = again;
+    rest.replaceChildren(...labelled(_("List"), which), ...labelled(_("Format"), format), also.row);
+    again();
+  };
+  what.onchange = turn;
+  go.onclick = () => { if (what.value === "flex") { if (ready) download(ready.name, ready.bytes, "application/octet-stream"); return shut(); } const f = make(); download(f.name, f.text, f.type); shut(); };
+  const top = el("div", { className: "fields" }, ...labelled(_("Save"), what));
+  dialog(_("Save"), top, rest, notes, el("div", { className: "end" }, el("button", { textContent: _("Cancel"), onclick: shut }), go));
+  turn();
+}
+
+/* ---- Lists and settings ---- */
+function settings() {
+  const who = el("input", { id: "who", value: project.reviewer || "", placeholder: _("Optional") }), label = el("label", { textContent: _("Your name") }); label.htmlFor = "who";
+  who.oninput = () => { if (who.value.trim()) project.reviewer = who.value.trim(); else delete project.reviewer; keep(); };
+  const lists = Object.entries(project.vocabularies).map(([v, x]) => {
+    const name = el("input", { value: x.name }); name.setAttribute("aria-label", _("Name of the list"));
+    name.onchange = () => { if (name.value.trim()) x.name = name.value.trim(); else name.value = x.name; begin(); keep(); };
+    return el("div", { className: "one" }, name, el("small", { textContent: many(Object.keys(x.terms).length, "term") }), kept.has(v) ? el("button", { textContent: _("Gloss languages…"), title: _("Choose which gloss languages to use. Your links stay."), onclick: () => { const f = kept.get(v); shut(); take([{ name: f.name, example: f.bytes }]); } }) : null, el("button", { textContent: _("Remove"), onclick: () => { if (confirm(_`Remove ${x.name} and all its matches?`)) { P.removeVocabulary(project, v); shelve(v, null); begin(); keep(); settings(); } } }));
+  });
+  dialog(_("Lists and settings"), el("h3", { textContent: _("Lists") }), ...(lists.length ? lists : [el("p", { className: "soft", textContent: _("No list is open.") })]), el("h3", { textContent: _("Add an example") }), examples(),
+    project.waiting.length ? el("p", { className: "soft", textContent: _`${many(project.waiting.length, "match is", "matches are")} waiting for a list that has their terms.` }) : "",
+    ...nameSearch(),
+    el("h3", { textContent: _("Your answers") }), el("div", { className: "fields" }, label, who), el("p", { className: "soft", textContent: _("The name is written beside the answers you give from now on, and goes into the files you save.") }),
+    el("h3", { textContent: _("Language") }), el("p", { className: "soft", textContent: _("To add a language, save the text to translate, fill it in with a program such as Poedit, and open the file here. To correct a translation, save that one.") }),
+    el("p", {}, el("button", { textContent: _("Save the text to translate"), onclick: () => download("vocabulary-matcher.pot", MatcherTongues.template, "text/x-gettext-translation") }), " ",
+      ...(TONGUES.has(I.locale()) ? [el("button", { textContent: _`Save the ${I.inTongue(I.locale())} translation`, onclick: () => download(`${I.locale()}.po`, TONGUES.get(I.locale()), "text/x-gettext-translation") }), " "] : []), el("button", { textContent: _("Open a translation"), onclick: ask })),
+    el("h3", { textContent: _("Start over") }), el("button", { textContent: _("Clear everything"), onclick: () => { if (confirm(_("Clear every list, match, answer, and version from this browser? Files you saved are not touched."))) { for (const v of [...kept.keys()]) shelve(v, null); project = P.create(); V.l = V.r = ""; begin(); keep(); shut(); } } }),
+    el("h3", { textContent: _`Vocabulary Matcher ${VERSION}` }), el("details", {}, el("summary", { textContent: _("MIT license") }), ...licenses()), closer());
+}
+$("open").onclick = () => $("welcome").hidden ? opening() : ask(); $("save").onclick = saving; $("setup").onclick = settings;
+$("files").onchange = (e) => { if (e.target.files.length) take([...e.target.files]); };
+for (const kind of ["dragover", "dragleave", "drop"]) addEventListener(kind, (e) => {
+  e.preventDefault(); document.body.classList.toggle("over", kind === "dragover");
+  if (kind === "drop" && e.dataTransfer.files.length) take([...e.dataTransfer.files]);
+});
+begin();  // before the store answers, so that a slow one does not leave the page empty
+recall().then(() => { begin(); status(Object.keys(titles).length ? SAVED : ""); })
+  .catch(() => { store = null; status(UNSAVED, true); });
+</script>
+</body>
+</html>

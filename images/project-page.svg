@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 820" width="1520" height="820" role="img" aria-label="Types of animals on the left and breeds on the right, joined by colored lines, with a key to the lines">
+<rect width="1520" height="820" fill="#fff"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#0d1b4f">
+<rect x="20" y="20" width="540" height="670" rx="24" fill="#f4f6fa" stroke="#0d1b4f" stroke-width="7"/><text x="290" y="92" text-anchor="middle" font-size="38" font-weight="400">Types of animals</text>
+<rect x="960" y="20" width="540" height="670" rx="24" fill="#f4f6fa" stroke="#0d1b4f" stroke-width="7"/><text x="1230" y="92" text-anchor="middle" font-size="38" font-weight="400">Breeds</text>
+<path d="M512 180C760 180 760 270 1008 270" fill="none" stroke="#137333" stroke-width="9"/>
+<path d="M512 270C760 270 760 180 1008 180" fill="none" stroke="#137333" stroke-width="9"/>
+<path d="M512 360C760 360 760 360 1008 360" fill="none" stroke="#8a4500" stroke-width="9"/>
+<path d="M512 450C760 450 760 450 1008 450" fill="none" stroke="#8a4500" stroke-width="9"/>
+<path d="M512 450C760 450 760 540 1008 540" fill="none" stroke="#8a4500" stroke-width="9"/>
+<path d="M512 540C760 540 760 630 1008 630" fill="none" stroke="#1a5fb4" stroke-width="9" stroke-dasharray="26 15"/>
+<circle cx="512" cy="180" r="14" fill="#137333"/><text x="478" y="194" text-anchor="end">Cat</text>
+<circle cx="512" cy="270" r="14" fill="#137333"/><text x="478" y="284" text-anchor="end">Dog</text>
+<circle cx="512" cy="360" r="14" fill="#8a4500"/><text x="478" y="374" text-anchor="end">Herding dog</text>
+<circle cx="512" cy="450" r="14" fill="#8a4500"/><text x="478" y="464" text-anchor="end">Dairy cattle</text>
+<circle cx="512" cy="540" r="14" fill="#1a5fb4"/><text x="478" y="554" text-anchor="end">Horse</text>
+<circle cx="512" cy="630" r="14" fill="#fff" stroke="#5f6775" stroke-width="6"/><text x="478" y="644" text-anchor="end">Beetle</text>
+<circle cx="1008" cy="180" r="14" fill="#137333"/><text x="1042" y="194" text-anchor="start">Dogs</text>
+<circle cx="1008" cy="270" r="14" fill="#137333"/><text x="1042" y="284" text-anchor="start">Cats</text>
+<circle cx="1008" cy="360" r="14" fill="#8a4500"/><text x="1042" y="374" text-anchor="start">Border Collie</text>
+<circle cx="1008" cy="450" r="14" fill="#8a4500"/><text x="1042" y="464" text-anchor="start">Holstein Friesian</text>
+<circle cx="1008" cy="540" r="14" fill="#8a4500"/><text x="1042" y="554" text-anchor="start">Jersey</text>
+<circle cx="1008" cy="630" r="14" fill="#1a5fb4"/><text x="1042" y="644" text-anchor="start">Horses</text>
+<path d="M40 765h80" stroke="#1a5fb4" stroke-width="9" stroke-dasharray="26 15"/><text x="138" y="777" font-size="34" font-weight="400">Suggested</text>
+<path d="M400 765h80" stroke="#137333" stroke-width="9"/><text x="498" y="777" font-size="34" font-weight="400">Same, confirmed</text>
+<path d="M860 765h80" stroke="#8a4500" stroke-width="9"/><text x="958" y="777" font-size="34" font-weight="400">Broader</text>
+<circle cx="1252" cy="765" r="13" fill="#fff" stroke="#5f6775" stroke-width="6"/><text x="1288" y="777" font-size="34" font-weight="400">No match yet</text>
+</g></svg>

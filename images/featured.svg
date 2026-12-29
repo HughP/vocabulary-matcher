@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Two lists of words joined by colored lines">
+<rect width="800" height="800" fill="#fff"/>
+<rect x="22" y="70" width="296" height="660" rx="22" fill="#f4f6fa" stroke="#0d1b4f" stroke-width="8"/>
+<rect x="482" y="70" width="296" height="660" rx="22" fill="#f4f6fa" stroke="#0d1b4f" stroke-width="8"/>
+<path d="M286 150C400 150 400 275 514 275" fill="none" stroke="#137333" stroke-width="10"/>
+<path d="M286 275C400 275 400 150 514 150" fill="none" stroke="#137333" stroke-width="10"/>
+<path d="M286 400C400 400 400 400 514 400" fill="none" stroke="#8a4500" stroke-width="10"/>
+<path d="M286 400C400 400 400 525 514 525" fill="none" stroke="#8a4500" stroke-width="10"/>
+<path d="M286 525C400 525 400 650 514 650" fill="none" stroke="#1a5fb4" stroke-width="10" stroke-dasharray="24 14"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="37" font-weight="700" fill="#0d1b4f">
+<circle cx="286" cy="150" r="14" fill="#137333"/><text x="258" y="163" text-anchor="end">Cat</text>
+<circle cx="286" cy="275" r="14" fill="#137333"/><text x="258" y="288" text-anchor="end">Dog</text>
+<circle cx="286" cy="400" r="14" fill="#8a4500"/><text x="258" y="413" text-anchor="end">Dairy cattle</text>
+<circle cx="286" cy="525" r="14" fill="#1a5fb4"/><text x="258" y="538" text-anchor="end">Horse</text>
+<circle cx="286" cy="650" r="14" fill="#fff" stroke="#5f6775" stroke-width="6"/><text x="258" y="663" text-anchor="end">Bird</text>
+<circle cx="514" cy="150" r="14" fill="#137333"/><text x="542" y="163" text-anchor="start">Dogs</text>
+<circle cx="514" cy="275" r="14" fill="#137333"/><text x="542" y="288" text-anchor="start">Cats</text>
+<circle cx="514" cy="400" r="14" fill="#8a4500"/><text x="542" y="413" text-anchor="start">Holstein</text>
+<circle cx="514" cy="525" r="14" fill="#8a4500"/><text x="542" y="538" text-anchor="start">Jersey</text>
+<circle cx="514" cy="650" r="14" fill="#1a5fb4"/><text x="542" y="663" text-anchor="start">Horses</text>
+</g></svg>

@@ -1,0 +1,11 @@
+#curie_map:
+#  school: https://example.org/music-school/
+#  hall: https://example.org/concert-hall/
+#mapping_set_id: https://example.org/music-matches
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification
+school:instrument	Instruments	skos:exactMatch	hall:1	Musical instruments	semapv:LexicalMatching
+school:strings	Strings	skos:exactMatch	hall:2	String instruments	semapv:LexicalMatching
+school:fiddle	Fiddle	skos:exactMatch	hall:3	Violin	semapv:LexicalMatching
+school:harp	Harp	skos:exactMatch	hall:4	Harp	semapv:LexicalMatching
+school:winds	Wind and brass	skos:narrowMatch	hall:5	Woodwinds	semapv:UnspecifiedMatching

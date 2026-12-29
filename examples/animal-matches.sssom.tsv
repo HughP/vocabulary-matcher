@@ -1,0 +1,12 @@
+#curie_map:
+#  type: https://example.org/animal-types/
+#  breed: https://example.org/animal-breeds/
+#  wd: http://www.wikidata.org/entity/
+#mapping_set_id: https://example.org/animal-matches
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification
+type:dog	Dog	skos:exactMatch	breed:dogs	Dogs	semapv:LexicalMatching
+type:cat	Cat	skos:exactMatch	breed:cats	Cats	semapv:LexicalMatching
+type:horse	Horse	skos:exactMatch	breed:horses	Horses	semapv:ManualMappingCuration
+type:herding-dog	Herding dog	skos:narrowMatch	wd:Q37710	Border Collie	semapv:UnspecifiedMatching
+type:pony	Pony	skos:exactMatch	breed:ponies	Ponies	semapv:ManualMappingCuration

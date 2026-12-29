@@ -1,0 +1,9 @@
+#curie_map:
+#  type: https://example.org/car-types/
+#  wd: http://www.wikidata.org/entity/
+#mapping_set_id: https://example.org/car-matches
+#license: https://creativecommons.org/publicdomain/zero/1.0/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification
+type:pickup	Pickup truck	skos:narrowMatch	wd:Q16568510	Ford F-150	semapv:UnspecifiedMatching
+type:electric-car	Electric car	skos:narrowMatch	wd:Q42298250	Tesla Model Y	semapv:UnspecifiedMatching
+type:suv	SUV	skos:narrowMatch	wd:Q42298250	Tesla Model Y	semapv:UnspecifiedMatching

@@ -1,0 +1,5 @@
+.DS_Store
+# Made by "node build.js --zip"
+dist/
+# Working copies of other branches
+.claude/

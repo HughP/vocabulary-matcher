@@ -1,0 +1,26 @@
+id,name,other names,broader,definition
+https://example.org/animal-types/animal,Animal,,,A living thing that moves and eats other living things
+https://example.org/animal-types/mammal,Mammal,,https://example.org/animal-types/animal,An animal with hair that feeds its young on milk
+https://example.org/animal-types/dog,Dog,Canine,https://example.org/animal-types/mammal,A tame relative of the wolf
+https://example.org/animal-types/herding-dog,Herding dog,Sheepdog,https://example.org/animal-types/dog,A dog used to move sheep or cattle
+https://example.org/animal-types/hunting-dog,Hunting dog,Gun dog,https://example.org/animal-types/dog,"A dog that finds, chases, or brings back game"
+https://example.org/animal-types/toy-dog,Toy dog,Lap dog,https://example.org/animal-types/dog,A very small dog kept for company
+https://example.org/animal-types/sled-dog,Sled dog,,https://example.org/animal-types/dog,A dog that pulls a sled over snow
+https://example.org/animal-types/cat,Cat,Feline | House cat,https://example.org/animal-types/mammal,A small tame animal that hunts mice
+https://example.org/animal-types/longhaired-cat,Longhaired cat,,https://example.org/animal-types/cat,A cat with long fur
+https://example.org/animal-types/hairless-cat,Hairless cat,,https://example.org/animal-types/cat,A cat with little or no fur
+https://example.org/animal-types/wild-cat,Wild cat,Big cat,https://example.org/animal-types/mammal,A member of the cat family that is not tame
+https://example.org/animal-types/jaguar,Jaguar,,https://example.org/animal-types/wild-cat,A large spotted cat of the Americas
+https://example.org/animal-types/horse,Horse,Equine,https://example.org/animal-types/mammal,A large hoofed animal used for riding and pulling
+https://example.org/animal-types/draft-horse,Draft horse,Draught horse | Heavy horse,https://example.org/animal-types/horse,"A big, strong horse for pulling loads"
+https://example.org/animal-types/riding-horse,Riding horse,Saddle horse,https://example.org/animal-types/horse,A horse kept for riding
+https://example.org/animal-types/pony,Pony,,https://example.org/animal-types/horse,A small horse
+https://example.org/animal-types/cattle,Cattle,Cows,https://example.org/animal-types/mammal,"Large hoofed animals kept for milk, meat, or work"
+https://example.org/animal-types/dairy-cattle,Dairy cattle,,https://example.org/animal-types/cattle,Cattle kept for milk
+https://example.org/animal-types/beef-cattle,Beef cattle,,https://example.org/animal-types/cattle,Cattle kept for meat
+https://example.org/animal-types/sheep,Sheep,,https://example.org/animal-types/mammal,A woolly hoofed animal
+https://example.org/animal-types/ram,Ram,Tup,https://example.org/animal-types/sheep,A male sheep
+https://example.org/animal-types/bird,Bird,,https://example.org/animal-types/animal,An animal with feathers and a beak
+https://example.org/animal-types/chicken,Chicken,Hen | Rooster,https://example.org/animal-types/bird,A farm bird kept for eggs and meat
+https://example.org/animal-types/insect,Insect,Bug,https://example.org/animal-types/animal,A small animal with six legs
+https://example.org/animal-types/beetle,Beetle,,https://example.org/animal-types/insect,An insect with hard wing covers

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Two lists of animals joined by colored lines">
+<rect width="1280" height="400" fill="#f4f6fa"/>
+<rect width="456" height="400" fill="#e1e8f4"/><rect x="824" width="456" height="400" fill="#e1e8f4"/>
+<path d="M456 60C640 60 640 130 824 130" fill="none" stroke="#137333" stroke-width="8"/>
+<path d="M456 130C640 130 640 60 824 60" fill="none" stroke="#137333" stroke-width="8"/>
+<path d="M456 200C640 200 640 200 824 200" fill="none" stroke="#8a4500" stroke-width="8"/>
+<path d="M456 200C640 200 640 270 824 270" fill="none" stroke="#8a4500" stroke-width="8"/>
+<path d="M456 270C640 270 640 340 824 340" fill="none" stroke="#1a5fb4" stroke-width="8" stroke-dasharray="24 14"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="42" font-weight="700" fill="#0d1b4f">
+<circle cx="456" cy="60" r="14" fill="#137333"/><text x="420" y="75" text-anchor="end">Cat</text>
+<circle cx="456" cy="130" r="14" fill="#137333"/><text x="420" y="145" text-anchor="end">Dog</text>
+<circle cx="456" cy="200" r="14" fill="#8a4500"/><text x="420" y="215" text-anchor="end">Dairy cattle</text>
+<circle cx="456" cy="270" r="14" fill="#1a5fb4"/><text x="420" y="285" text-anchor="end">Horse</text>
+<circle cx="456" cy="340" r="14" fill="#fff" stroke="#5f6775" stroke-width="6"/><text x="420" y="355" text-anchor="end">Beetle</text>
+<circle cx="824" cy="60" r="14" fill="#137333"/><text x="860" y="75" text-anchor="start">Dogs</text>
+<circle cx="824" cy="130" r="14" fill="#137333"/><text x="860" y="145" text-anchor="start">Cats</text>
+<circle cx="824" cy="200" r="14" fill="#8a4500"/><text x="860" y="215" text-anchor="start">Holstein Friesian</text>
+<circle cx="824" cy="270" r="14" fill="#8a4500"/><text x="860" y="285" text-anchor="start">Jersey</text>
+<circle cx="824" cy="340" r="14" fill="#1a5fb4"/><text x="860" y="355" text-anchor="start">Horses</text>
+</g></svg>
