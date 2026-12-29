@@ -4,4 +4,4 @@
 
 There is nothing else. All the code was written for this program, and so were the example lists. The Wikidata addresses and Wikipedia links in them were looked up in Wikidata (CC0) on 2026-12-28. It uses no libraries.
 
-The application uses published formats: SKOS, OWL, RDF, Turtle, and JSON-LD (W3C), SSSOM, the Alignment format, MADS/RDF and MARC 21 (Library of Congress), and ISO 25964-1. None of their files are included.
+The application uses published formats: [SKOS](https://www.w3.org/TR/skos-reference/), [OWL](https://www.w3.org/TR/owl2-overview/), [RDF](https://www.w3.org/TR/rdf11-concepts/), [Turtle](https://www.w3.org/TR/turtle/), and [JSON-LD](https://www.w3.org/TR/json-ld11/) (W3C), [SSSOM](https://mapping-commons.github.io/sssom/), the [Alignment format](https://moex.gitlabpages.inria.fr/alignapi/format.html), [MADS/RDF](https://www.loc.gov/standards/mads/rdf/) and [MARC 21](https://www.loc.gov/marc/authority/) (Library of Congress), [ISO 25964-1](https://www.niso.org/schemas/iso25964), and [CSV](https://www.rfc-editor.org/info/rfc4180/). None of their files are included.
