@@ -210,6 +210,10 @@ msgid "Nothing is sent anywhere."
 msgstr "Nichts wird gesendet."
 
 #: src/page.html
+msgid "Black and white, with stronger borders and thicker lines"
+msgstr "Schwarz und Weiß, mit kräftigeren Rahmen und dickeren Linien"
+
+#: src/page.html
 msgid "Letters such as Y, N, and J answer and move on"
 msgstr "Buchstaben wie Y, N und J antworten und gehen weiter"
 
@@ -993,6 +997,14 @@ msgstr "Die Seite ist auf Englisch geschrieben, deshalb braucht Englisch keine �
 #: src/page.html
 msgid "Translation: {1}, {2} of {3} texts."
 msgstr "Übersetzung: {1}, {2} von {3} Texten."
+
+#: src/page.html
+msgid "Turn off high contrast"
+msgstr "Hohen Kontrast ausschalten"
+
+#: src/page.html
+msgid "Turn on high contrast"
+msgstr "Hohen Kontrast einschalten"
 
 #: src/page.html
 msgid "Turn off letter keys"

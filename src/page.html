@@ -117,6 +117,18 @@ header { background:var(--field); border-bottom:2px solid var(--rule); padding:7
 .band button, .band select { padding:2px 8px; } .band label { white-space:nowrap; }
 .top { background:var(--hover); border-top:1px solid var(--rule); border-bottom-width:2px; padding-top:6px; padding-bottom:6px; }
 @media (max-width:760px) { .band > b { flex-basis:78px; padding-left:8px; } .band > div { padding:4px 6px; } }
+/* High contrast: black on white, as the page looked up to 1.12, or white on black, with full borders and thicker lines. It is on when the computer asks for more contrast, unless the visitor chose otherwise. */
+:root[data-contrast] { --bg:#fff; --field:#fff; --panel:#fff; --hover:#ececec; --ink:#000; --soft:#1f1f1f; --rule:#000; --pick:#dbe6ff; --accent:#003a94; --edge:#000; --on:#fff;
+  --proposed:#003a94; --confirmed:#004d1c; --added:#5b0891; --rejected:#8c0000; --none:#333; --group:#663000; }
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast] { --bg:#000; --field:#000; --panel:#000; --hover:#262626; --ink:#fff; --soft:#ececec; --rule:#fff; --pick:#173f80; --accent:#a3ccff; --edge:#fff; --on:#000;
+    --proposed:#a3ccff; --confirmed:#6dffb0; --added:#ebc2ff; --rejected:#ffb8b2; --none:#d6d6d6; --group:#ffc97d; } }
+[data-contrast] :is(.band > b, .top) { background:var(--bg); } [data-contrast] #desk { border-top-width:3px; }
+[data-contrast] :is(button, select, input):not(.link, #colophon button) { border-width:2px; } [data-contrast] :is(.main, #same) { border-color:var(--ink); }
+[data-contrast] button:disabled { opacity:1; border-style:dashed; color:var(--soft); background:var(--field); }
+[data-contrast] .row.on { outline:2px solid var(--ink); outline-offset:-2px; } [data-contrast] button[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--ink) !important; border-color:var(--ink) !important; font-weight:700; }
+[data-contrast] :focus-visible { outline:4px solid var(--proposed); outline-offset:2px; } [data-contrast] #colophon :focus-visible { outline-color:var(--on); }
+[data-contrast] :is(.row i, #key i) { width:14px; height:14px; } [data-contrast] #lines [stroke-width="2"] { stroke-width:3.5; } [data-contrast] #lines [stroke-width="5"] { stroke-width:7; } [data-contrast] #lines .hint { stroke-width:3; } [data-contrast] kbd { opacity:1; } [data-contrast] ::placeholder { color:var(--soft); opacity:1; } [data-contrast] dialog { border-width:3px; }
 /* On a small screen the page scrolls, so that the desk, key, and footer never squeeze out the lists. */
 @media (max-width:700px), (max-height:620px) { html, body { height:auto; } main { flex:none; height:max(300px, 55vh); } #desk { flex:none; max-height:none; } #key { max-height:none; } }
 </style>
@@ -176,7 +188,7 @@ header { background:var(--field); border-bottom:2px solid var(--rule); padding:7
   <span>© 2026 Hugh Paterson III</span>
   <span><button id="license">MIT License</button></span>
   <span><button id="where" title="It is on this computer only, and it can be erased. Select this to see what that means and how to keep a copy."></button> <span>Nothing is sent anywhere.</span></span>
-  <span id="ways"><button id="letters" title="Letters such as Y, N, and J answer and move on"></button></span>
+  <span id="ways"><button id="contrast" title="Black and white, with stronger borders and thicker lines"></button><button id="letters" title="Letters such as Y, N, and J answer and move on"></button></span>
 </footer>
 <dialog id="box" aria-labelledby="boxname"></dialog>
 <!-- SCRIPTS -->
@@ -743,7 +755,7 @@ function speak(code) {
   for (const f of fixed) f();
   $("built").textContent = `${VERSION}, ${new Date(BUILT + "T00:00:00Z").toLocaleDateString(I.locale(), { dateStyle: "long", timeZone: "UTC" })}`;
   $("language").replaceChildren(...["en", ...TONGUES.keys()].map((c) => el("option", { value: c, lang: c, textContent: I.inTongue(c), selected: c === (text ? code : "en") })));
-  lettering(letters);
+  lettering(letters); contrasting();
 }
 /* A change of language keeps the terms that are selected. The steps back are kept too. */
 function respeak(code) {
@@ -788,6 +800,13 @@ const refocus = new MutationObserver(() => {
   next.focus({ preventScroll: true });
 });
 for (const x of AREAS) refocus.observe(x, { childList: true, subtree: true });
+/* High contrast follows what the computer asks for, until the visitor chooses. */
+const asked = matchMedia("(prefers-contrast: more)");
+let contrast = null;  // on, off, or not chosen
+function contrasting() { const on = contrast ? contrast === "on" : asked.matches; document.documentElement.toggleAttribute("data-contrast", on); $("contrast").textContent = on ? _("Turn off high contrast") : _("Turn on high contrast"); }
+try { contrast = localStorage.getItem("contrast"); } catch { /* then the computer's own setting is used */ }
+asked.addEventListener("change", contrasting); contrasting();
+$("contrast").onclick = () => { contrast = document.documentElement.hasAttribute("data-contrast") ? "off" : "on"; contrasting(); try { localStorage.setItem("contrast", contrast); } catch { /* then it lasts until the page is closed */ } };
 /* Letter keys can be turned off, because dictation and some screen readers send letters by accident. */
 let letters = true;
 function lettering(on) { letters = on; document.body.classList.toggle("quiet", !on); $("letters").textContent = on ? _("Turn off letter keys") : _("Turn on letter keys"); }

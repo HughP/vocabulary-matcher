@@ -211,6 +211,10 @@ msgid "Nothing is sent anywhere."
 msgstr ""
 
 #: src/page.html
+msgid "Black and white, with stronger borders and thicker lines"
+msgstr ""
+
+#: src/page.html
 msgid "Letters such as Y, N, and J answer and move on"
 msgstr ""
 
@@ -993,6 +997,14 @@ msgstr ""
 #. {1} = I.inTongue(code); {2} = done.toLocaleString(I.locale()); {3} = po.entries.length.toLocaleString(I.locale())
 #: src/page.html
 msgid "Translation: {1}, {2} of {3} texts."
+msgstr ""
+
+#: src/page.html
+msgid "Turn off high contrast"
+msgstr ""
+
+#: src/page.html
+msgid "Turn on high contrast"
 msgstr ""
 
 #: src/page.html

@@ -1,5 +1,9 @@
 # Changes
 
+## 1.19.0 (2026-12-28)
+
+- A high-contrast setting, in the footer. It comes on by itself if the computer asks for more contrast.
+
 ## 1.18.0 (2026-12-28)
 
 - MARC 21 and MADS/RDF files keep what kind of heading each one is, such as a person, organization, or place. Before, all were saved as topics. MARC headings also keep their subfields.

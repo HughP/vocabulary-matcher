@@ -1,6 +1,6 @@
 # Vocabulary Matcher
 
-**Version 1.18.0.** MIT license, Copyright 2026 Hugh Paterson III.
+**Version 1.19.0.** MIT license, Copyright 2026 Hugh Paterson III.
 
 Vocabulary Matcher is a web page for working out which terms in one vocabulary mean the same as terms in another, and for linking the senses of a dictionary to each other. It shows two lists side by side, draws a line for each match, and lets you say which are right.
 
@@ -44,7 +44,7 @@ It does not edit vocabularies, and it uses no AI to suggest matches.
 | **Automatic saving** | Keeps your work in the browser between visits. Save a file as well, because a browser can erase it | [Where Your Work Is Kept](#where-your-work-is-kept) |
 | **File formats** | FLEx backups, SKOS, SSSOM, OWL, MADS/RDF, MARC 21, ISO 25964, the Alignment format, and CSV | [Supported File Formats](#supported-file-formats) |
 | **Letters and accents** | Has SIL's Charis font built in, and finds accented words however they are typed | [Letters and Accents](#letters-and-accents) |
-| **Accessibility** | Works by keyboard, tells screen readers the state of each term, and has light and dark colors that are checked for contrast. It has not yet been tested with a screen reader | [Use It](#use-it) |
+| **Accessibility** | Works by keyboard, tells screen readers the state of each term, has light and dark colors that are checked for contrast, and has a high-contrast setting. It has not yet been tested with a screen reader | [Use It](#use-it) |
 | **English and German** | Changes language at the top of the page, and anyone can add another | [Translate the Page](#translate-the-page) |
 
 ## Use It
@@ -70,7 +70,7 @@ It does not edit vocabularies, and it uses no AI to suggest matches.
 
 Shift-click to choose several terms on one side. Then `>` or `<` says the one term is broader or narrower than each of them, `E` says it is exactly these together, and `B` says it is all of them combined.
 
-**With a keyboard,** Tab moves between the lists and buttons. In a list, the arrow keys, Page Up, Page Down, Home, and End select a term. To choose several, hold Shift with those keys to move without selecting, and press Space on each term you want. **Turn off letter keys**, in the footer, stops single letters from answering, for people who use dictation or a screen reader.
+**With a keyboard,** Tab moves between the lists and buttons. In a list, the arrow keys, Page Up, Page Down, Home, and End select a term. To choose several, hold Shift with those keys to move without selecting, and press Space on each term you want. **Turn off letter keys**, in the footer, stops single letters from answering, for people who use dictation or a screen reader. **Turn on high contrast**, beside it, gives black on white (or white on black in dark mode), with full borders and thicker lines. It comes on by itself if your computer asks for more contrast.
 
 ## Where Your Work Is Kept
 
