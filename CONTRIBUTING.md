@@ -12,11 +12,11 @@ Thank you for helping. You do not need to be a programmer: reports from people w
 | Try it with your own software | [Things That Need Testing](#things-that-need-testing) |
 | Change the code or the README | [Change the Code](#change-the-code) |
 
-Send anything to the maintainer, Hugh Paterson III. If you found this project on a site such as GitHub, use its issues and pull requests.
+Use [issues](https://github.com/HughP/vocabulary-matcher/issues) and [pull requests](https://github.com/HughP/vocabulary-matcher/pulls) on GitHub. The maintainer is Hugh Paterson III.
 
 ## Report a Problem
 
-Please say:
+[Open an issue](https://github.com/HughP/vocabulary-matcher/issues/new/choose). The form asks for:
 
 1. what you did, step by step
 2. what you expected, and what happened, with the exact words of any message

@@ -206,6 +206,10 @@ msgid "MIT License"
 msgstr "MIT-Lizenz"
 
 #: src/page.html
+msgid "GitHub"
+msgstr "GitHub"
+
+#: src/page.html
 msgid "Nothing is sent anywhere."
 msgstr "Nichts wird gesendet."
 
