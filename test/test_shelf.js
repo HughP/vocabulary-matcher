@@ -9,7 +9,8 @@ function setup(records, vocabularies, full) {
   vm.runInContext(`const kept = new Map(), BACKUP = "backup\\n", wait = async (x) => x, project = { vocabularies: setup.vocabularies }, keep = () => said.push("keep"); let store = setup.store, stale = false, unshelved = false;\n${piece("function shelve(")}\n${piece("async function unshelve(")}\nthis.api = { shelve, unshelve, kept, lost: () => unshelved };`, world);
   return Object.assign(world.api, { said: world.said });
 }
-const FILE = { name: "a.fwbackup", bytes: new Uint8Array([1, 2]) }, soon = () => new Promise((f) => setTimeout(f, 5));
+const FILE = { name: "a.fwbackup", bytes: new Uint8Array([1, 2]) };
+const until = async (done) => { for (let n = 0; n < 400 && !done(); n++) await new Promise((f) => setTimeout(f, 5)); };  // waits for the answer itself, however busy the computer is
 test("an opened backup is there after a reload, and the work beside it is untouched", async () => {
   const records = new Map([["project", { stamp: 1 }]]); setup(records, { a: {} }).shelve("a", FILE);
   const again = setup(records, { a: {} }); await again.unshelve();
@@ -20,5 +21,5 @@ test("a removed list's backup is forgotten, now or at the next visit", async () 
   setup(records, { a: {} }).shelve("a", FILE); const later = setup(records, {}); await later.unshelve(); assert.equal(records.size + later.kept.size, 0);
 });
 test("when there is no room it says so, and the backup still works until the page is closed", async () => {
-  const x = setup(new Map(), { a: {} }, true); x.shelve("a", FILE); await soon(); assert.equal(x.lost(), true); assert.equal(x.kept.has("a"), true); assert.deepEqual([...x.said], ["keep"]);
+  const x = setup(new Map(), { a: {} }, true); x.shelve("a", FILE); await until(() => x.lost()); assert.equal(x.lost(), true); assert.equal(x.kept.has("a"), true); assert.deepEqual([...x.said], ["keep"]);
 });
