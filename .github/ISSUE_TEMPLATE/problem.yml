@@ -1,0 +1,55 @@
+name: Report a problem
+description: Something on the page or in a saved file is wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. You do not need to be a programmer.
+
+        **Issues are public, so do not send private data.** Dictionaries, field notes, and library records may belong to a community or hold personal details. If a file is needed to show the problem, make a small one with invented words that does the same thing.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: List each step.
+      placeholder: |
+        1. I opened...
+        2. I selected...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened?
+      description: Give the exact words of any message.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: It is at the bottom of the page.
+      placeholder: 1.18.2
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and computer
+      placeholder: Firefox on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: File formats
+      description: The format of your files, and the program they came from.
+      placeholder: A .fwbackup from FLEx, and a .csv from Excel
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Private data
+      options:
+        - label: This report and its files hold no private data.
+          required: true

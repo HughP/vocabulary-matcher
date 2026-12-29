@@ -1,6 +1,6 @@
 # Vocabulary Matcher
 
-**Version 1.18.1.** MIT license, Copyright 2026 Hugh Paterson III.
+**Version 1.18.2.** MIT license, Copyright 2026 Hugh Paterson III. Source code and downloads: [github.com/HughP/vocabulary-matcher](https://github.com/HughP/vocabulary-matcher).
 
 Vocabulary Matcher is a web page for working out which terms in one vocabulary mean the same as terms in another, and for linking the senses of a dictionary to each other. It shows two lists side by side, draws a line for each match, and lets you say which are right.
 
@@ -385,7 +385,7 @@ In a text editor, write the last rule's `\|\|` as two plain upright bars. To be 
 
 ### Share Your Translation
 
-Send the `.po` file to the maintainer, Hugh Paterson III, and say:
+Attach the `.po` file, in a `.zip`, to [a new issue](https://github.com/HughP/vocabulary-matcher/issues), or send it as a pull request, and say:
 
 - which language it is, and which version of the program you used (it is at the bottom of the page)
 - whether you are a native speaker, or who checked it
@@ -463,4 +463,4 @@ The lists are for practice, not for reference.
 
 ## Contribute
 
-Reports, translations, example files, and code are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how, and how to test and build the program.
+Reports, translations, example files, and code are all welcome. To report a problem or suggest something, [open an issue](https://github.com/HughP/vocabulary-matcher/issues). [CONTRIBUTING.md](CONTRIBUTING.md) explains how, and how to test and build the program.
